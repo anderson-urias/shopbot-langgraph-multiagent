@@ -2,7 +2,7 @@
 main.py — Interface de linha de comando do ShopBot (vendedor virtual).
 
 Chat multiturno no terminal que integra:
-  - o agente (agent.loja_agent): create_agent + MemorySaver, sessão fixa por thread_id;
+  - o agente (agent.loja_agent): StateGraph + SqliteSaver, sessão selecionável por thread_id;
   - a trajetória das ferramentas (agent.loja_eval.TrajetoriaCallbackHandler);
   - a auditoria factual por turno (agent.loja_eval.JuizFactual).
 
@@ -21,7 +21,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from agent.loja_agent import LLM_MODEL, conversar, get_agente  # noqa: E402
+from agent.loja_agent import LLM_MODEL, arquitetura_configurada, conversar, get_agente, historico_usuario_para_juiz  # noqa: E402
+from agent.llm import chave_configurada, provedor  # noqa: E402
 from agent.loja_eval import (  # noqa: E402
     JUIZ_MODEL,
     LOGS_DIR,
@@ -35,7 +36,7 @@ from agent.loja_tools import TOOLS  # noqa: E402
 # ---------------------------------------------------------------------------
 # Configuração
 # ---------------------------------------------------------------------------
-THREAD_ID = "sessao_cliente_01"  # sessão fixa: o MemorySaver guarda o histórico por thread_id
+THREAD_ID = os.getenv("SHOPBOT_THREAD_ID", "sessao_cliente_01")
 
 # Se True, o juiz recebe as evidências da sessão inteira (e não só do turno). Útil quando as
 # respostas se apoiam em consultas de turnos anteriores; o padrão segue a regra "por turno".
@@ -131,7 +132,7 @@ def inicializar_memoria_longo_prazo() -> dict:
 def exibir_cabecalho() -> None:
     print("=" * 70)
     print("  ShopBot - Vendedor Virtual")
-    print("  Projeto final: Agentes Cognitivos com LangChain")
+    print("  Projeto final: Arquiteturas Multiagentes com LangGraph")
     print("=" * 70)
     print("Comandos rápidos:")
     print("  sair        encerra o chat (salva os logs)")
@@ -144,16 +145,18 @@ def exibir_cabecalho() -> None:
 
 def verificar_sistemas(memoria: Optional[Any]) -> tuple[list[tuple[str, str]], bool]:
     """Devolve (linhas de status, chave_ok). Marcas: OK, !! (problema), -- (não configurado)."""
-    chave_ok = bool(os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY"))
+    chave_ok = chave_configurada()
+    chave_google = bool(os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY"))
     status = [
-        ("OK" if chave_ok else "!!", "Chave da API Google" + ("" if chave_ok else " NÃO encontrada no .env")),
-        ("OK", f"Agente: {LLM_MODEL} | {len(TOOLS) + len(RAG_TOOLS)} ferramentas"),
+        ("OK" if chave_ok else "!!", f"Chave da API {provedor()}" + ("" if chave_ok else " NÃO encontrada no .env")),
+        ("OK", f"Agente: {LLM_MODEL} | {arquitetura_configurada()} | {len(TOOLS) + len(RAG_TOOLS)} ferramentas"),
         ("OK", f"Juiz factual: {JUIZ_MODEL}"),
+        ("OK", f"Checkpoint SQLite | Thread: {THREAD_ID}"),
     ]
 
     # Monta o índice do RAG já na partida: se o modelo de embeddings estiver errado, aparece aqui
     # e não só na primeira pergunta sobre políticas.
-    if chave_ok:
+    if chave_google:
         try:
             from agent.loja_rag import ARQUIVO_POLITICA, get_vectorstore
 
@@ -164,11 +167,11 @@ def verificar_sistemas(memoria: Optional[Any]) -> tuple[list[tuple[str, str]], b
         except Exception as e:
             status.append(("!!", f"RAG de políticas indisponível ({type(e).__name__}: {e})"))
     else:
-        status.append(("--", "RAG de políticas: não verificado (sem chave)"))
+        status.append(("--", "RAG de políticas: não verificado (sem chave Google para embeddings)"))
 
     status.append(("OK", f"Logs em: {LOGS_DIR}"))
     if memoria is not None:
-        status.append(("OK", "Memória de longo prazo: ativa"))
+        status.append(("OK", "Memória de longo prazo: perfil existente carregado"))
     else:
         status.append(("--", "Memória de longo prazo: não configurada (loja_memory.py pendente)"))
     return status, chave_ok
@@ -265,7 +268,11 @@ def processar_turno(
                 evidencias = handler.obter_evidencias_turno(
                     incluir_turnos_anteriores=JUIZ_INCLUI_HISTORICO
                 )
-                v = juiz.avaliar_turno(mensagem, resposta, evidencias)
+                estado = agente.get_state({"configurable": {"thread_id": THREAD_ID}}).values
+                v = juiz.avaliar_turno(
+                    mensagem, resposta, evidencias,
+                    contexto_usuario=historico_usuario_para_juiz(estado["messages"]),
+                )
                 alucinacao = "Sim" if v.alucinacao_numerica else "Não"
                 print(
                     discreto(
@@ -308,7 +315,7 @@ def main() -> int:
     exibir_status(status)
 
     if not chave_ok:
-        print("Defina GOOGLE_API_KEY no arquivo .env (raiz do projeto) e rode novamente.")
+        print("Defina a API key do provedor de chat no .env e rode novamente.")
         return 1
 
     try:
@@ -346,7 +353,7 @@ def main() -> int:
                 executar_atalho("ver_carrinho", [{}])
             elif comando == "pedidos":
                 executar_atalho(
-                    "consultar_pedidos", [{}, {"pedido_id": None}, {"pedido_id": ""}]
+                    "ver_pedidos", [{}]
                 )
             elif comando == "limpar_logs":
                 limpar_logs(handler)

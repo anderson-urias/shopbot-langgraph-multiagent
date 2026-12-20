@@ -1,4 +1,4 @@
-# ShopBot — Assistente Cognitivo de E-commerce
+# ShopBot — Assistente Multiagente de E-commerce (evolução em andamento)
 
 O ShopBot é um assistente de e-commerce em CLI que consulta produtos, auxilia no carrinho e responde dúvidas sobre as políticas da loja. O projeto usa LangChain/LangGraph, Google Gemini, ferramentas externas, RAG com FAISS e auditoria das respostas.
 
@@ -7,7 +7,7 @@ O ShopBot é um assistente de e-commerce em CLI que consulta produtos, auxilia n
 Use Python com `pip` e uma chave da API Google Gemini. Na raiz do projeto, instale as dependências:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt -c constraints-etapa1.txt
 ```
 
 Crie o arquivo `.env` — você pode copiar `.env.example` — e configure:
@@ -40,7 +40,7 @@ No chat, use os comandos:
 ## Módulos
 
 - `main.py`: interface de chat no terminal.
-- `agent/loja_agent.py`: agente ReAct com `create_agent` e memória de sessão via `MemorySaver` e `thread_id`.
+- `agent/loja_agent.py`: grafo explícito ReAct com `StateGraph`, `ToolNode`, `tools_condition` e `SqliteSaver`; variante Reflexion.
 - `agent/loja_tools.py`: 11 ferramentas para catálogo (FakeStoreAPI), conversão cambial e gestão local de carrinho e pedidos.
 - `agent/loja_rag.py`: consulta políticas em `knowledge/politica_loja.md` usando FAISS e limiar L2 configurável.
 - `agent/loja_eval.py`: registra trajetórias em `logs/trajetoria_tools.json` e avaliações do Juiz Factual em `logs/avaliacao_juiz.log`.
@@ -65,3 +65,26 @@ No chat, use os comandos:
 ├── requirements.txt
 └── .env.example
 ```
+
+
+## Etapa 1 — StateGraph e Reflexion
+
+A versão inicial do LangGraph ainda é um único agente. As duas arquiteturas preservam as tools existentes.
+Configuração em `.env` (consulte `.env.example`):
+
+- `LLM_PROVIDER=gemini` (padrão) ou `openai` para o modelo de chat.
+- `OPENAI_MODEL=gpt-4o-mini` e `OPENAI_API_KEY` quando usar OpenAI.
+- O RAG ainda usa embeddings Google, independentemente do modelo de chat.
+- `SHOPBOT_ARCH=react` (padrão) ou `reflexion`.
+- `SHOPBOT_THREAD_ID`: identificador de conversa; persistência SQLite em data/.
+- O isolamento nesta etapa é conversacional, não dos dados comerciais (JSON ainda global).
+
+```bash
+python -m pytest -q
+SHOPBOT_ARCH=react python main.py
+SHOPBOT_ARCH=reflexion python main.py
+python -m experiments.comparar_arquiteturas
+```
+
+Os testes Pytest usam dependências dummy sem APIs. A comparação real exige credenciais/serviços disponíveis.
+Consulte `docs/ETAPA1.md` e `docs/REQUISITOS.md` para critérios e evidências.

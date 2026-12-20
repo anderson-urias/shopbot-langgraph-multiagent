@@ -11,3 +11,7 @@ aiohttp
 websockets
 ipykernel
 langchain-text-splitters
+langgraph-checkpoint-sqlite
+langchain-openai
+pytest
+langsmith

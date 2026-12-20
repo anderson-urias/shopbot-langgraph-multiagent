@@ -35,7 +35,7 @@ from dotenv import load_dotenv
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.runnables import Runnable
 from langchain_core.tools import tool
-from langchain_google_genai import ChatGoogleGenerativeAI
+from agent.llm import criar_llm, nome_modelo
 from pydantic import BaseModel, ConfigDict, Field
 
 load_dotenv()
@@ -51,7 +51,7 @@ PERFIL_PATH = DATA_DIR / "perfil_cliente.json"
 os.makedirs(DATA_DIR, exist_ok=True)  # garante data/ mesmo se o script rodar de outra pasta
 
 # Modelo do extrator: configurável via .env (MEMORY_MODEL), senão o mesmo do agente.
-MEMORIA_MODEL = os.getenv("MEMORY_MODEL", os.getenv("LLM_MODEL", "gemini-3.5-flash-lite"))
+MEMORIA_MODEL = nome_modelo("memory")
 MEMORIA_TEMPERATURE = 0.0
 
 # O Gemini 3.5 Flash-Lite ignora temperature (amostragem fixa) e a lib avisa a cada chamada.
@@ -297,7 +297,7 @@ def _get_extrator() -> Runnable:
     if _EXTRATOR is None:
         with _LOCK_EXTRATOR:
             if _EXTRATOR is None:
-                llm = ChatGoogleGenerativeAI(model=MEMORIA_MODEL, temperature=MEMORIA_TEMPERATURE)
+                llm = criar_llm("memory")
                 _EXTRATOR = llm.with_structured_output(ExtracaoPerfil)
     return _EXTRATOR
 
