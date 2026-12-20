@@ -1,0 +1,262 @@
+[
+  {
+    "caso": "catalogo",
+    "pergunta": "Busque joias no catálogo, informando os preços em dólares.",
+    "rota_esperada": [
+      "catalogo"
+    ],
+    "tools_esperadas": [
+      "buscar_produtos_catalogo"
+    ],
+    "provedor": "gemini",
+    "modelo": "gemini-3.5-flash-lite",
+    "latencia_s": 20.423,
+    "resposta": "Olá! Encontrei as seguintes joias em nosso catálogo:\n\n1. **John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet**\n   - ID: 5\n   - Preço: US$ 695,00\n\n2. **Solid Gold Petite Micropave**\n   - ID: 6\n   - Preço: US$ 168,00\n\n3. **White Gold Plated Princess**\n   - ID: 7\n   - Preço: US$ 9,99\n\n4. **Pierced Owl Rose Gold Plated Stainless Steel Double**\n   - ID: 8\n   - Preço: US$ 10,99\n\nGostaria de ver o preço de alguma delas em reais ou adicionar alguma ao seu carrinho?",
+    "rota": [
+      "catalogo"
+    ],
+    "ferramentas": [
+      "buscar_produtos_catalogo"
+    ],
+    "relatorios": [
+      {
+        "task_id": "tarefa-1",
+        "remetente": "catalogo",
+        "destinatario": "supervisor",
+        "tarefa": "Buscar joias no catálogo e informar seus nomes, IDs e preços em dólares.",
+        "motivo": "O usuário solicitou a busca de joias com preços em dólares, o que é de competência do especialista de catálogo.",
+        "status": "done",
+        "resultado": "Encontrei as seguintes joias no catálogo da loja:\n\n1. **John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet**\n   - ID: 5\n   - Preço: US$ 695,00\n\n2. **Solid Gold Petite Micropave**\n   - ID: 6\n   - Preço: US$ 168,00\n\n3. **White Gold Plated Princess**\n   - ID: 7\n   - Preço: US$ 9,99\n\n4. **Pierced Owl Rose Gold Plated Stainless Steel Double**\n   - ID: 8\n   - Preço: US$ 10,99\n\nGostaria de ver o preço de alguma delas em reais ou adicionar alguma ao seu carrinho?",
+        "evidencias": [
+          {
+            "ferramenta": "buscar_produtos_catalogo",
+            "argumentos": {
+              "termo_ou_categoria": "jewelery"
+            },
+            "saida": "{\"status\": \"sucesso\", \"produtos\": [{\"id\": 5, \"titulo\": \"John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet\", \"preco_usd\": 695, \"categoria\": \"jewelery\", \"nota\": 4.6}, {\"id\": 6, \"titulo\": \"Solid Gold Petite Micropave \", \"preco_usd\": 168, \"categoria\": \"jewelery\", \"nota\": 3.9}, {\"id\": 7, \"titulo\": \"White Gold Plated Princess\", \"preco_usd\": 9.99, \"categoria\": \"jewelery\", \"nota\": 3}, {\"id\": 8, \"titulo\": \"Pierced Owl Rose Gold Plated Stainless Steel Double\", \"preco_usd\": 10.99, \"categoria\": \"jewelery\", \"nota\": 1.9}]}",
+            "status": "success"
+          }
+        ],
+        "timestamp": "2026-12-20T23:30:31.442399+00:00"
+      }
+    ],
+    "rota_correta": true,
+    "ferramentas_corretas": true,
+    "encerramento": "decisao_supervisor",
+    "trajetoria": [
+      {
+        "turno": 1,
+        "ferramenta": "buscar_produtos_catalogo",
+        "argumentos": {
+          "termo_ou_categoria": "jewelery"
+        },
+        "inicio": "2026-12-20T20:30:19",
+        "saida": "{\"status\": \"sucesso\", \"produtos\": [{\"id\": 5, \"titulo\": \"John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet\", \"preco_usd\": 695, \"categoria\": \"jewelery\", \"nota\": 4.6}, {\"id\": 6, \"titulo\": \"Solid Gold Petite Micropave \", \"preco_usd\": 168, \"categoria\": \"jewelery\", \"nota\": 3.9}, {\"id\": 7, \"titulo\": \"White Gold Plated Princess\", \"preco_usd\": 9.99, \"categoria\": \"jewelery\", \"nota\": 3}, {\"id\": 8, \"titulo\": \"Pierced Owl Rose Gold Plated Stainless Steel Double\", \"preco_usd\": 10.99, \"categoria\": \"jewelery\", \"nota\": 1.9}]}",
+        "fim": "2026-12-20T20:30:30"
+      }
+    ],
+    "avaliacao_factual": {
+      "afirmacoes": [
+        "John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet custa US$ 695,00",
+        "Solid Gold Petite Micropave custa US$ 168,00",
+        "White Gold Plated Princess custa US$ 9,99",
+        "Pierced Owl Rose Gold Plated Stainless Steel Double custa US$ 10,99"
+      ],
+      "veredito": "SUSTENTADA",
+      "alucinacao_numerica": false,
+      "justificativa": "Todas as afirmações factuais sobre os produtos, IDs e preços em dólares estão perfeitamente alinhadas com a saída da ferramenta buscar_produtos_catalogo."
+    },
+    "criterios_atendidos": true
+  },
+  {
+    "caso": "politicas",
+    "pergunta": "Qual o prazo de entrega por Sedex segundo a loja?",
+    "rota_esperada": [
+      "politicas"
+    ],
+    "tools_esperadas": [
+      "consultar_politicas_loja"
+    ],
+    "provedor": "gemini",
+    "modelo": "gemini-3.5-flash-lite",
+    "latencia_s": 11.021,
+    "resposta": "Olá! O prazo de entrega pela modalidade **Sedex** (expresso) é de **2 a 4 dias úteis**, contados a partir da confirmação do pagamento.\n\nPosso ajudar em algo mais, como consultar o prazo de outras modalidades ou buscar algum produto?",
+    "rota": [
+      "politicas"
+    ],
+    "ferramentas": [
+      "consultar_politicas_loja"
+    ],
+    "relatorios": [
+      {
+        "task_id": "tarefa-1",
+        "remetente": "politicas",
+        "destinatario": "supervisor",
+        "tarefa": "Consultar a documentação oficial para verificar o prazo de entrega por Sedex na loja.",
+        "motivo": "A pergunta do cliente refere-se a políticas de frete e prazos, área de atuação do especialista em políticas.",
+        "status": "done",
+        "resultado": "O prazo de entrega pela modalidade **Sedex** (expresso) é de **2 a 4 dias úteis**, contados a partir da confirmação do pagamento.",
+        "evidencias": [
+          {
+            "ferramenta": "consultar_politicas_loja",
+            "argumentos": {
+              "pergunta": "Qual o prazo de entrega por Sedex na loja?"
+            },
+            "saida": "{\"status\": \"sucesso\", \"total_trechos\": 3, \"distancia_l2\": 0.423, \"trechos\": [{\"secao\": \"1. Prazos e Modalidades de Frete\", \"conteudo\": \"## 1. Prazos e Modalidades de Frete\\n\\nA loja oferece duas modalidades de envio para todo o Brasil:\\n\\n| Modalidade | Prazo de entrega |\\n|---|---|\\n| **PAC** (econômico) | 7 a 10 dias úteis |\\n| **Sedex** (expresso) | 2 a 4 dias úteis |\"}, {\"secao\": \"1. Prazos e Modalidades de Frete\", \"conteudo\": \"- Os prazos são contados em **dias úteis**, a partir da confirmação do pagamento.\\n- **Frete grátis** para pedidos com valor acima de **R$ 250,00**.\\n- Para pedidos de até R$ 250,00, o valor do frete é informado no fechamento da compra. O assistente não deve estimar valores de frete que não constem neste documento.\"}, {\"secao\": \"5.4 Como tratar consultas fora do escopo\", \"conteudo\": \"Também não são cobertos por este documento (e portanto não devem ser inventados): frete internacional, retirada em loja física, prazos para localidades específicas e qualquer política não descrita acima.\"}]}",
+            "status": "success"
+          }
+        ],
+        "timestamp": "2026-12-20T23:30:43.233980+00:00"
+      }
+    ],
+    "rota_correta": true,
+    "ferramentas_corretas": true,
+    "encerramento": "decisao_supervisor",
+    "trajetoria": [
+      {
+        "turno": 1,
+        "ferramenta": "consultar_politicas_loja",
+        "argumentos": {
+          "pergunta": "Qual o prazo de entrega por Sedex na loja?"
+        },
+        "inicio": "2026-12-20T20:30:35",
+        "saida": "{\"status\": \"sucesso\", \"total_trechos\": 3, \"distancia_l2\": 0.423, \"trechos\": [{\"secao\": \"1. Prazos e Modalidades de Frete\", \"conteudo\": \"## 1. Prazos e Modalidades de Frete\\n\\nA loja oferece duas modalidades de envio para todo o Brasil:\\n\\n| Modalidade | Prazo de entrega |\\n|---|---|\\n| **PAC** (econômico) | 7 a 10 dias úteis |\\n| **Sedex** (expresso) | 2 a 4 dias úteis |\"}, {\"secao\": \"1. Prazos e Modalidades de Frete\", \"conteudo\": \"- Os prazos são contados em **dias úteis**, a partir da confirmação do pagamento.\\n- **Frete grátis** para pedidos com valor acima de **R$ 250,00**.\\n- Para pedidos de até R$ 250,00, o valor do frete é informado no fechamento da compra. O assistente não deve estimar valores de frete que não constem neste documento.\"}, {\"secao\": \"5.4 Como tratar consultas fora do escopo\", \"conteudo\": \"Também não são cobertos por este documento (e portanto não devem ser inventados): frete internacional, retirada em loja física, prazos para localidades específicas e qualquer política não descrita acima.\"}]}",
+        "fim": "2026-12-20T20:30:42"
+      }
+    ],
+    "avaliacao_factual": {
+      "afirmacoes": [
+        "O prazo de entrega pela modalidade Sedex (expresso) é de 2 a 4 dias úteis, contados a partir da confirmação do pagamento."
+      ],
+      "veredito": "SUSTENTADA",
+      "alucinacao_numerica": false,
+      "justificativa": "As evidências da ferramenta de políticas informam explicitamente que o Sedex possui prazo de 2 a 4 dias úteis contados a partir da confirmação do pagamento, sustentando totalmente a resposta do agente."
+    },
+    "criterios_atendidos": true
+  },
+  {
+    "caso": "cooperacao",
+    "pergunta": "Busque o produto Mens Cotton Jacket e informe seu preço em dólares e em reais, usando a cotação atual.",
+    "rota_esperada": [
+      "catalogo",
+      "comercial"
+    ],
+    "tools_esperadas": [
+      "buscar_produtos_catalogo",
+      "converter_preco_para_brl"
+    ],
+    "provedor": "gemini",
+    "modelo": "gemini-3.5-flash-lite",
+    "latencia_s": 17.205,
+    "resposta": "Olá! Encontrei o produto que você procurava:\n\n* **Nome:** Mens Cotton Jacket\n* **ID:** 3\n* **Preço:** US$ 55.99 (aproximadamente R$ 317,46)\n\nGostaria de adicionar este item ao seu carrinho ou buscar outro produto?",
+    "rota": [
+      "catalogo",
+      "comercial"
+    ],
+    "ferramentas": [
+      "buscar_produtos_catalogo",
+      "converter_preco_para_brl"
+    ],
+    "relatorios": [
+      {
+        "task_id": "tarefa-1",
+        "remetente": "catalogo",
+        "destinatario": "supervisor",
+        "tarefa": "Buscar o produto Mens Cotton Jacket e obter seu ID, nome e preço em USD.",
+        "motivo": "Para informar o preço em dólares e posteriormente converter para reais, é necessário primeiro consultar o catálogo para obter o valor oficial em USD.",
+        "status": "done",
+        "resultado": "- Produto: Mens Cotton Jacket\n- ID: 3\n- Preço em USD: US$ 55.99",
+        "evidencias": [
+          {
+            "ferramenta": "buscar_produtos_catalogo",
+            "argumentos": {
+              "termo_ou_categoria": "jacket"
+            },
+            "saida": "{\"status\": \"sucesso\", \"produtos\": [{\"id\": 3, \"titulo\": \"Mens Cotton Jacket\", \"preco_usd\": 55.99, \"categoria\": \"men's clothing\", \"nota\": 4.7}, {\"id\": 15, \"titulo\": \"BIYLACLESEN Women's 3-in-1 Snowboard Jacket Winter Coats\", \"preco_usd\": 56.99, \"categoria\": \"women's clothing\", \"nota\": 2.6}, {\"id\": 16, \"titulo\": \"Lock and Love Women's Removable Hooded Faux Leather Moto Biker Jacket\", \"preco_usd\": 29.95, \"categoria\": \"women's clothing\", \"nota\": 2.9}, {\"id\": 17, \"titulo\": \"Rain Jacket Women Windbreaker Striped Climbing Raincoats\", \"preco_usd\": 39.99, \"categoria\": \"women's clothing\", \"nota\": 3.8}]}",
+            "status": "success"
+          }
+        ],
+        "timestamp": "2026-12-20T23:30:54.310652+00:00"
+      },
+      {
+        "task_id": "tarefa-2",
+        "remetente": "comercial",
+        "destinatario": "supervisor",
+        "tarefa": "Converter o valor de US$ 55.99 (Mens Cotton Jacket) para reais utilizando a cotação atual.",
+        "motivo": "O catálogo já forneceu o preço em USD, agora é necessário que o especialista comercial realize a conversão para BRL.",
+        "status": "done",
+        "resultado": "O produto **Mens Cotton Jacket** (ID: 3) custa **US$ 55.99**, o que equivale a **R$ 317,46** (com base na cotação atual de conversão).\n\nGostaria de adicionar este item ao seu carrinho ou buscar outro produto?",
+        "evidencias": [
+          {
+            "ferramenta": "converter_preco_para_brl",
+            "argumentos": {
+              "preco_usd": 55.99
+            },
+            "saida": "{\"status\": \"sucesso\", \"preco_usd\": 55.99, \"preco_brl\": 317.46, \"taxa_cambio\": 5.67}",
+            "status": "success"
+          }
+        ],
+        "timestamp": "2026-12-20T23:31:02.351184+00:00"
+      }
+    ],
+    "rota_correta": true,
+    "ferramentas_corretas": true,
+    "encerramento": "decisao_supervisor",
+    "trajetoria": [
+      {
+        "turno": 1,
+        "ferramenta": "buscar_produtos_catalogo",
+        "argumentos": {
+          "termo_ou_categoria": "jacket"
+        },
+        "inicio": "2026-12-20T20:30:47",
+        "saida": "{\"status\": \"sucesso\", \"produtos\": [{\"id\": 3, \"titulo\": \"Mens Cotton Jacket\", \"preco_usd\": 55.99, \"categoria\": \"men's clothing\", \"nota\": 4.7}, {\"id\": 15, \"titulo\": \"BIYLACLESEN Women's 3-in-1 Snowboard Jacket Winter Coats\", \"preco_usd\": 56.99, \"categoria\": \"women's clothing\", \"nota\": 2.6}, {\"id\": 16, \"titulo\": \"Lock and Love Women's Removable Hooded Faux Leather Moto Biker Jacket\", \"preco_usd\": 29.95, \"categoria\": \"women's clothing\", \"nota\": 2.9}, {\"id\": 17, \"titulo\": \"Rain Jacket Women Windbreaker Striped Climbing Raincoats\", \"preco_usd\": 39.99, \"categoria\": \"women's clothing\", \"nota\": 3.8}]}",
+        "fim": "2026-12-20T20:30:53"
+      },
+      {
+        "turno": 1,
+        "ferramenta": "converter_preco_para_brl",
+        "argumentos": {
+          "preco_usd": 55.99
+        },
+        "inicio": "2026-12-20T20:30:55",
+        "saida": "{\"status\": \"sucesso\", \"preco_usd\": 55.99, \"preco_brl\": 317.46, \"taxa_cambio\": 5.67}",
+        "fim": "2026-12-20T20:31:01"
+      }
+    ],
+    "cooperacao": {
+      "preco_catalogo": {
+        "id": 3,
+        "titulo": "Mens Cotton Jacket",
+        "preco_usd": 55.99,
+        "categoria": "men's clothing",
+        "nota": 4.7
+      },
+      "conversoes": [
+        [
+          {
+            "preco_usd": 55.99
+          },
+          {
+            "status": "sucesso",
+            "preco_usd": 55.99,
+            "preco_brl": 317.46,
+            "taxa_cambio": 5.67
+          }
+        ]
+      ],
+      "preco_repassado_corretamente": true
+    },
+    "avaliacao_factual": {
+      "afirmacoes": [
+        "Nome: Mens Cotton Jacket",
+        "ID: 3",
+        "Preço: US$ 55.99 (aproximadamente R$ 317,46)"
+      ],
+      "veredito": "SUSTENTADA",
+      "alucinacao_numerica": false,
+      "justificativa": "Todas as afirmações sobre o nome, ID, preço em USD e conversão para BRL foram comprovadas pelas saídas das ferramentas de catálogo e câmbio."
+    },
+    "criterios_atendidos": true
+  }
+]

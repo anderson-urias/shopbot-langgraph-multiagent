@@ -100,8 +100,8 @@ class ShopState(MessagesState):
 
 def arquitetura_configurada() -> str:
     arquitetura = os.getenv("SHOPBOT_ARCH", "react").lower()
-    if arquitetura not in {"react", "reflexion"}:
-        raise ValueError("SHOPBOT_ARCH deve ser react ou reflexion.")
+    if arquitetura not in {"react", "reflexion", "supervisor"}:
+        raise ValueError("SHOPBOT_ARCH deve ser react, reflexion ou supervisor.")
     return arquitetura
 
 
@@ -163,12 +163,16 @@ def historico_usuario_para_juiz(mensagens: list, max_tokens: int = CONTEXT_TOKEN
 
 
 def criar_agente(
-    checkpointer=None, *, arquitetura: Literal["react", "reflexion"] | None = None,
+    checkpointer=None, *, arquitetura: Literal["react", "reflexion", "supervisor"] | None = None,
     modelo=None, ferramentas=None, juiz=None, max_revisoes: int = 1,
     max_tokens: int = CONTEXT_TOKENS,
 ):
     """Compõe o grafo; dependências injetáveis permitem executar testes sem APIs."""
     arquitetura = arquitetura or arquitetura_configurada()
+    if arquitetura == "supervisor":
+        from agent.loja_supervisor import criar_supervisor, distribuir_ferramentas
+        return criar_supervisor(checkpointer, modelo=modelo,
+                                ferramentas_por_especialista=distribuir_ferramentas(ferramentas))
     if arquitetura not in {"react", "reflexion"}:
         raise ValueError(f"Arquitetura inválida: {arquitetura}")
     if max_revisoes < 0:
@@ -294,6 +298,8 @@ def conversar_com_trace(agente, mensagem: str, thread_id: str, callbacks=None):
     resultado = agente.invoke({"messages": [HumanMessage(content=mensagem)]}, config=config)
     turno = mensagens_turno(resultado["messages"])
     ferramentas = [chamada["name"] for m in turno if isinstance(m, AIMessage) for chamada in m.tool_calls]
+    if "relatorios" in resultado:
+        ferramentas = [e["ferramenta"] for r in resultado["relatorios"] for e in r["evidencias"]]
     return turno[-1].text, ferramentas
 
 

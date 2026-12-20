@@ -1,0 +1,214 @@
+[
+  {
+    "arquitetura": "react",
+    "caso": "sedex",
+    "pergunta": "Qual é o prazo de entrega por Sedex?",
+    "tool_esperada": "consultar_politicas_loja",
+    "provedor": "gemini",
+    "modelo": "gemini-3.5-flash-lite",
+    "latencia_s": 13.596,
+    "resposta": "O prazo de entrega pela modalidade **Sedex (expresso)** é de **2 a 4 dias úteis**, contados a partir da confirmação do pagamento. \n\nGostaria de ver algum produto do nosso catálogo ou consultar outras informações sobre prazos e frete?",
+    "ferramentas": [
+      "consultar_politicas_loja"
+    ],
+    "evidencias": "consultar_politicas_loja (call_11247208089723180419): {\"status\": \"sucesso\", \"total_trechos\": 3, \"distancia_l2\": 0.5399, \"trechos\": [{\"secao\": \"1. Prazos e Modalidades de Frete\", \"conteudo\": \"## 1. Prazos e Modalidades de Frete\\n\\nA loja oferece duas modalidades de envio para todo o Brasil:\\n\\n| Modalidade | Prazo de entrega |\\n|---|---|\\n| **PAC** (econômico) | 7 a 10 dias úteis |\\n| **Sedex** (expresso) | 2 a 4 dias úteis |\"}, {\"secao\": \"1. Prazos e Modalidades de Frete\", \"conteudo\": \"- Os prazos são contados em **dias úteis**, a partir da confirmação do pagamento.\\n- **Frete grátis** para pedidos com valor acima de **R$ 250,00**.\\n- Para pedidos de até R$ 250,00, o valor do frete é informado no fechamento da compra. O assistente não deve estimar valores de frete que não constem neste documento.\"}, {\"secao\": \"5.4 Como tratar consultas fora do escopo\", \"conteudo\": \"Também não são cobertos por este documento (e portanto não devem ser inventados): frete internacional, retirada em loja física, prazos para localidades específicas e qualquer política não descrita acima.\"}]}",
+    "ferramenta_correta": true,
+    "revisoes": 0,
+    "veredito_interno": "",
+    "avaliacao_externa": {
+      "afirmacoes": [
+        "O prazo de entrega pela modalidade Sedex (expresso) é de 2 a 4 dias úteis, contados a partir da confirmação do pagamento."
+      ],
+      "veredito": "SUSTENTADA",
+      "alucinacao_numerica": false,
+      "justificativa": "A afirmação sobre o prazo do Sedex está totalmente apoiada pelo trecho 1 da política da loja recuperado pela ferramenta, que indica o prazo de 2 a 4 dias úteis contados a partir da confirmação do pagamento."
+    }
+  },
+  {
+    "arquitetura": "react",
+    "caso": "pagamento",
+    "pergunta": "Quais são as condições de parcelamento sem juros?",
+    "tool_esperada": "consultar_politicas_loja",
+    "provedor": "gemini",
+    "modelo": "gemini-3.5-flash-lite",
+    "latencia_s": 2.086,
+    "resposta": "O parcelamento sem juros é oferecido em **1x até 3x** no cartão de crédito. \n\nPara compras de 4x a 6x (que é o limite máximo de parcelamento), há incidência de uma taxa de 5% sobre o valor da compra. Também aceitamos pagamentos via PIX e boleto bancário.\n\nPosso ajudar com mais alguma dúvida sobre nossas políticas ou com os produtos do nosso catálogo?",
+    "ferramentas": [
+      "consultar_politicas_loja"
+    ],
+    "evidencias": "consultar_politicas_loja (call_3143706040359368240): {\"status\": \"sucesso\", \"total_trechos\": 2, \"distancia_l2\": 0.7184, \"trechos\": [{\"secao\": \"4. Formas de Pagamento, Parcelamento e Cupons\", \"conteudo\": \"## 4. Formas de Pagamento, Parcelamento e Cupons\\n\\n### 4.1 Formas aceitas\\n- **Cartão de crédito**, em até **6x**;\\n- **PIX**;\\n- **Boleto bancário**.\\n\\n### 4.2 Parcelamento no cartão\\n\\n| Parcelas | Condição |\\n|---|---|\\n| 1x a 3x | **Sem juros** |\\n| 4x a 6x | **Com taxa de 5%** sobre o valor da compra |\\n\\nNão há parcelamento em mais de 6x.\"}, {\"secao\": \"1. Prazos e Modalidades de Frete\", \"conteudo\": \"- Os prazos são contados em **dias úteis**, a partir da confirmação do pagamento.\\n- **Frete grátis** para pedidos com valor acima de **R$ 250,00**.\\n- Para pedidos de até R$ 250,00, o valor do frete é informado no fechamento da compra. O assistente não deve estimar valores de frete que não constem neste documento.\"}]}",
+    "ferramenta_correta": true,
+    "revisoes": 0,
+    "veredito_interno": "",
+    "avaliacao_externa": {
+      "afirmacoes": [
+        "O parcelamento sem juros é oferecido em 1x até 3x no cartão de crédito.",
+        "Para compras de 4x a 6x, há incidência de uma taxa de 5% sobre o valor da compra.",
+        "Também aceitamos pagamentos via PIX e boleto bancário."
+      ],
+      "veredito": "SUSTENTADA",
+      "alucinacao_numerica": false,
+      "justificativa": "Todas as afirmações sobre o parcelamento, taxas e formas de pagamento aceitas foram integralmente confirmadas pelos trechos retornados pela ferramenta de políticas da loja."
+    }
+  },
+  {
+    "arquitetura": "react",
+    "caso": "escopo",
+    "pergunta": "Vocês vendem calçados?",
+    "tool_esperada": "consultar_politicas_loja",
+    "provedor": "gemini",
+    "modelo": "gemini-3.5-flash-lite",
+    "latencia_s": 1.611,
+    "resposta": "Olá! Não vendemos calçados. A nossa loja trabalha exclusivamente com roupas masculinas e femininas, joias e bijuterias, e eletrônicos de consumo portáteis. \n\nGostaria de ver algumas opções de roupas ou eletrônicos do nosso catálogo?",
+    "ferramentas": [
+      "consultar_politicas_loja"
+    ],
+    "evidencias": "consultar_politicas_loja (call_10859024464958147769): {\"status\": \"sucesso\", \"total_trechos\": 3, \"distancia_l2\": 0.7395, \"trechos\": [{\"secao\": \"5.2 O que a loja NÃO vende\", \"conteudo\": \"### 5.2 O que a loja NÃO vende\\nA loja **não vende** e não trabalha com:\\n- **alimentos** e **bebidas**;\\n- **medicamentos**;\\n- **cosméticos e maquiagem** (inclui perfumes, cremes e produtos de beleza);\\n- **calçados** (tênis, sapatos, sandálias, botas);\\n- **móveis** (sofás, mesas, camas, estantes).\\n\\n### 5.3 O que a loja NÃO realiza\\nA loja **não realiza manutenção nem assistência técnica presencial** de aparelhos, inclusive de aparelhos comprados em outros estabelecimentos.\"}, {\"secao\": \"5. Limites de Escopo e Não-Cobertura\", \"conteudo\": \"## 5. Limites de Escopo e Não-Cobertura\\n\\n### 5.1 O que a loja vende (escopo estrito)\\nA loja vende **exclusivamente**:\\n- **roupas masculinas** e **roupas femininas**;\\n- **joias e bijuterias**;\\n- **eletrônicos de consumo portáteis**.\"}, {\"secao\": \"5.4 Como tratar consultas fora do escopo\", \"conteudo\": \"### 5.4 Como tratar consultas fora do escopo\\nQualquer pergunta sobre os produtos ou serviços listados nas seções 5.2 e 5.3 deve ser declarada, de forma clara e cordial, como **\\\"fora de escopo\\\"**: a loja não vende esse tipo de produto ou não oferece esse serviço. O assistente não deve inventar preços, estoque, prazos ou alternativas inexistentes, e pode redirecionar o cliente para as categorias que a loja realmente atende (roupas, joias/bijuterias e eletrônicos portáteis).\"}]}",
+    "ferramenta_correta": true,
+    "revisoes": 0,
+    "veredito_interno": "",
+    "avaliacao_externa": {
+      "afirmacoes": [
+        "Não vendemos calçados.",
+        "A nossa loja trabalha exclusivamente com roupas masculinas e femininas, joias e bijuterias, e eletrônicos de consumo portáteis."
+      ],
+      "veredito": "SUSTENTADA",
+      "alucinacao_numerica": false,
+      "justificativa": "As afirmações do agente estão diretamente apoiadas pelos trechos 5.1 e 5.2 da ferramenta de políticas da loja, que explicitamente indicam que a loja não vende calçados e especificam o escopo de produtos comercializados."
+    }
+  },
+  {
+    "arquitetura": "react",
+    "caso": "catalogo",
+    "pergunta": "Quais joias vocês têm no catálogo? Informe nome, ID e preço.",
+    "tool_esperada": "buscar_produtos_catalogo",
+    "provedor": "gemini",
+    "modelo": "gemini-3.5-flash-lite",
+    "latencia_s": 7.679,
+    "resposta": "Temos estas opções de joias em nosso catálogo:\n\n* **John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet** (ID: 5) – US$ 695,00\n* **Solid Gold Petite Micropave** (ID: 6) – US$ 168,00\n* **White Gold Plated Princess** (ID: 7) – US$ 9,99\n* **Pierced Owl Rose Gold Plated Stainless Steel Double** (ID: 8) – US$ 10,99\n\nGostaria de ver o preço em reais de alguma delas ou adicionar alguma ao seu carrinho?",
+    "ferramentas": [
+      "buscar_produtos_catalogo"
+    ],
+    "evidencias": "buscar_produtos_catalogo (call_17378461567024062519): {\"status\": \"sucesso\", \"produtos\": [{\"id\": 5, \"titulo\": \"John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet\", \"preco_usd\": 695, \"categoria\": \"jewelery\", \"nota\": 4.6}, {\"id\": 6, \"titulo\": \"Solid Gold Petite Micropave \", \"preco_usd\": 168, \"categoria\": \"jewelery\", \"nota\": 3.9}, {\"id\": 7, \"titulo\": \"White Gold Plated Princess\", \"preco_usd\": 9.99, \"categoria\": \"jewelery\", \"nota\": 3}, {\"id\": 8, \"titulo\": \"Pierced Owl Rose Gold Plated Stainless Steel Double\", \"preco_usd\": 10.99, \"categoria\": \"jewelery\", \"nota\": 1.9}]}",
+    "ferramenta_correta": true,
+    "revisoes": 0,
+    "veredito_interno": "",
+    "avaliacao_externa": {
+      "afirmacoes": [
+        "John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet (ID: 5) – US$ 695,00",
+        "Solid Gold Petite Micropave (ID: 6) – US$ 168,00",
+        "White Gold Plated Princess (ID: 7) – US$ 9,99",
+        "Pierced Owl Rose Gold Plated Stainless Steel Double (ID: 8) – US$ 10,99"
+      ],
+      "veredito": "SUSTENTADA",
+      "alucinacao_numerica": false,
+      "justificativa": "Todas as joias, IDs e preços listados na resposta do agente estão exatamente de acordo com os dados retornados pela ferramenta de catálogo."
+    }
+  },
+  {
+    "arquitetura": "reflexion",
+    "caso": "sedex",
+    "pergunta": "Qual é o prazo de entrega por Sedex?",
+    "tool_esperada": "consultar_politicas_loja",
+    "provedor": "gemini",
+    "modelo": "gemini-3.5-flash-lite",
+    "latencia_s": 8.383,
+    "resposta": "O prazo de entrega pela modalidade **Sedex (expresso)** é de **2 a 4 dias úteis**, contados a partir da confirmação do pagamento. \n\nPosso te ajudar com mais alguma dúvida sobre frete ou com a busca de algum produto no nosso catálogo?",
+    "ferramentas": [
+      "consultar_politicas_loja"
+    ],
+    "evidencias": "consultar_politicas_loja (call_922339804958745207): {\"status\": \"sucesso\", \"total_trechos\": 3, \"distancia_l2\": 0.5399, \"trechos\": [{\"secao\": \"1. Prazos e Modalidades de Frete\", \"conteudo\": \"## 1. Prazos e Modalidades de Frete\\n\\nA loja oferece duas modalidades de envio para todo o Brasil:\\n\\n| Modalidade | Prazo de entrega |\\n|---|---|\\n| **PAC** (econômico) | 7 a 10 dias úteis |\\n| **Sedex** (expresso) | 2 a 4 dias úteis |\"}, {\"secao\": \"1. Prazos e Modalidades de Frete\", \"conteudo\": \"- Os prazos são contados em **dias úteis**, a partir da confirmação do pagamento.\\n- **Frete grátis** para pedidos com valor acima de **R$ 250,00**.\\n- Para pedidos de até R$ 250,00, o valor do frete é informado no fechamento da compra. O assistente não deve estimar valores de frete que não constem neste documento.\"}, {\"secao\": \"5.4 Como tratar consultas fora do escopo\", \"conteudo\": \"Também não são cobertos por este documento (e portanto não devem ser inventados): frete internacional, retirada em loja física, prazos para localidades específicas e qualquer política não descrita acima.\"}]}",
+    "ferramenta_correta": true,
+    "revisoes": 0,
+    "veredito_interno": "APROVADO",
+    "avaliacao_externa": {
+      "afirmacoes": [
+        "O prazo de entrega pela modalidade Sedex (expresso) é de 2 a 4 dias úteis, contados a partir da confirmação do pagamento."
+      ],
+      "veredito": "SUSTENTADA",
+      "alucinacao_numerica": false,
+      "justificativa": "A informação sobre o prazo de entrega do Sedex (2 a 4 dias úteis) e a contagem a partir da confirmação do pagamento estão plenamente apoiadas pela saída da ferramenta consultar_politicas_loja."
+    }
+  },
+  {
+    "arquitetura": "reflexion",
+    "caso": "pagamento",
+    "pergunta": "Quais são as condições de parcelamento sem juros?",
+    "tool_esperada": "consultar_politicas_loja",
+    "provedor": "gemini",
+    "modelo": "gemini-3.5-flash-lite",
+    "latencia_s": 2.742,
+    "resposta": "De acordo com as políticas da loja, o parcelamento sem juros no cartão de crédito é oferecido em **até 3 vezes** (de 1x a 3x). \n\nJá para compras parceladas de 4x a 6x, há uma taxa de 5% sobre o valor total da compra. A loja não realiza parcelamentos em mais de 6 vezes.\n\nGostaria de conferir os produtos disponíveis no nosso catálogo para começar suas compras?",
+    "ferramentas": [
+      "consultar_politicas_loja"
+    ],
+    "evidencias": "consultar_politicas_loja (call_15802589700793561093): {\"status\": \"sucesso\", \"total_trechos\": 2, \"distancia_l2\": 0.7184, \"trechos\": [{\"secao\": \"4. Formas de Pagamento, Parcelamento e Cupons\", \"conteudo\": \"## 4. Formas de Pagamento, Parcelamento e Cupons\\n\\n### 4.1 Formas aceitas\\n- **Cartão de crédito**, em até **6x**;\\n- **PIX**;\\n- **Boleto bancário**.\\n\\n### 4.2 Parcelamento no cartão\\n\\n| Parcelas | Condição |\\n|---|---|\\n| 1x a 3x | **Sem juros** |\\n| 4x a 6x | **Com taxa de 5%** sobre o valor da compra |\\n\\nNão há parcelamento em mais de 6x.\"}, {\"secao\": \"1. Prazos e Modalidades de Frete\", \"conteudo\": \"- Os prazos são contados em **dias úteis**, a partir da confirmação do pagamento.\\n- **Frete grátis** para pedidos com valor acima de **R$ 250,00**.\\n- Para pedidos de até R$ 250,00, o valor do frete é informado no fechamento da compra. O assistente não deve estimar valores de frete que não constem neste documento.\"}]}",
+    "ferramenta_correta": true,
+    "revisoes": 0,
+    "veredito_interno": "APROVADO",
+    "avaliacao_externa": {
+      "afirmacoes": [
+        "o parcelamento sem juros no cartão de crédito é oferecido em até 3 vezes (de 1x a 3x)",
+        "para compras parceladas de 4x a 6x, há uma taxa de 5% sobre o valor total da compra",
+        "a loja não realiza parcelamentos em mais de 6 vezes"
+      ],
+      "veredito": "SUSTENTADA",
+      "alucinacao_numerica": false,
+      "justificativa": "Todas as afirmações sobre as condições de parcelamento (1x a 3x sem juros, 4x a 6x com 5% de taxa e limite de 6x) estão explicitamente apoiadas pela evidência da política da loja."
+    }
+  },
+  {
+    "arquitetura": "reflexion",
+    "caso": "escopo",
+    "pergunta": "Vocês vendem calçados?",
+    "tool_esperada": "consultar_politicas_loja",
+    "provedor": "gemini",
+    "modelo": "gemini-3.5-flash-lite",
+    "latencia_s": 2.647,
+    "resposta": "Olá! Não trabalhamos com calçados; essa categoria está fora do escopo da nossa loja. \n\nTrabalhamos exclusivamente com roupas masculinas e femininas, joias e bijuterias, e eletrônicos de consumo portáteis. \n\nGostaria de dar uma olhada em alguma dessas categorias do nosso catálogo?",
+    "ferramentas": [
+      "consultar_politicas_loja"
+    ],
+    "evidencias": "consultar_politicas_loja (call_10172468666972294915): {\"status\": \"sucesso\", \"total_trechos\": 3, \"distancia_l2\": 0.7395, \"trechos\": [{\"secao\": \"5.2 O que a loja NÃO vende\", \"conteudo\": \"### 5.2 O que a loja NÃO vende\\nA loja **não vende** e não trabalha com:\\n- **alimentos** e **bebidas**;\\n- **medicamentos**;\\n- **cosméticos e maquiagem** (inclui perfumes, cremes e produtos de beleza);\\n- **calçados** (tênis, sapatos, sandálias, botas);\\n- **móveis** (sofás, mesas, camas, estantes).\\n\\n### 5.3 O que a loja NÃO realiza\\nA loja **não realiza manutenção nem assistência técnica presencial** de aparelhos, inclusive de aparelhos comprados em outros estabelecimentos.\"}, {\"secao\": \"5. Limites de Escopo e Não-Cobertura\", \"conteudo\": \"## 5. Limites de Escopo e Não-Cobertura\\n\\n### 5.1 O que a loja vende (escopo estrito)\\nA loja vende **exclusivamente**:\\n- **roupas masculinas** e **roupas femininas**;\\n- **joias e bijuterias**;\\n- **eletrônicos de consumo portáteis**.\"}, {\"secao\": \"5.4 Como tratar consultas fora do escopo\", \"conteudo\": \"### 5.4 Como tratar consultas fora do escopo\\nQualquer pergunta sobre os produtos ou serviços listados nas seções 5.2 e 5.3 deve ser declarada, de forma clara e cordial, como **\\\"fora de escopo\\\"**: a loja não vende esse tipo de produto ou não oferece esse serviço. O assistente não deve inventar preços, estoque, prazos ou alternativas inexistentes, e pode redirecionar o cliente para as categorias que a loja realmente atende (roupas, joias/bijuterias e eletrônicos portáteis).\"}]}",
+    "ferramenta_correta": true,
+    "revisoes": 0,
+    "veredito_interno": "APROVADO",
+    "avaliacao_externa": {
+      "afirmacoes": [
+        "Não trabalhamos com calçados; essa categoria está fora do escopo da nossa loja.",
+        "Trabalhamos exclusivamente com roupas masculinas e femininas, joias e bijuterias, e eletrônicos de consumo portáteis."
+      ],
+      "veredito": "SUSTENTADA",
+      "alucinacao_numerica": false,
+      "justificativa": "A resposta do agente está totalmente apoiada pelos trechos 5.1 e 5.2 das políticas da loja obtidos pela ferramenta de consulta, que confirmam explicitamente que calçados não são vendidos e listam as categorias comercializadas."
+    }
+  },
+  {
+    "arquitetura": "reflexion",
+    "caso": "catalogo",
+    "pergunta": "Quais joias vocês têm no catálogo? Informe nome, ID e preço.",
+    "tool_esperada": "buscar_produtos_catalogo",
+    "provedor": "gemini",
+    "modelo": "gemini-3.5-flash-lite",
+    "latencia_s": 8.834,
+    "resposta": "Temos as seguintes opções de joias em nosso catálogo:\n\n1. **John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet**\n   - ID: 5\n   - Preço: US$ 695,00\n\n2. **Solid Gold Petite Micropave**\n   - ID: 6\n   - Preço: US$ 168,00\n\n3. **White Gold Plated Princess**\n   - ID: 7\n   - Preço: US$ 9,99\n\n4. **Pierced Owl Rose Gold Plated Stainless Steel Double**\n   - ID: 8\n   - Preço: US$ 10,99\n\nGostaria de ver o valor convertido em reais de alguma delas ou adicionar alguma ao seu carrinho?",
+    "ferramentas": [
+      "buscar_produtos_catalogo"
+    ],
+    "evidencias": "buscar_produtos_catalogo (call_13091192765659517309): {\"status\": \"sucesso\", \"produtos\": [{\"id\": 5, \"titulo\": \"John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet\", \"preco_usd\": 695, \"categoria\": \"jewelery\", \"nota\": 4.6}, {\"id\": 6, \"titulo\": \"Solid Gold Petite Micropave \", \"preco_usd\": 168, \"categoria\": \"jewelery\", \"nota\": 3.9}, {\"id\": 7, \"titulo\": \"White Gold Plated Princess\", \"preco_usd\": 9.99, \"categoria\": \"jewelery\", \"nota\": 3}, {\"id\": 8, \"titulo\": \"Pierced Owl Rose Gold Plated Stainless Steel Double\", \"preco_usd\": 10.99, \"categoria\": \"jewelery\", \"nota\": 1.9}]}",
+    "ferramenta_correta": true,
+    "revisoes": 0,
+    "veredito_interno": "APROVADO",
+    "avaliacao_externa": {
+      "afirmacoes": [
+        "John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet, ID: 5, Preço: US$ 695,00",
+        "Solid Gold Petite Micropave, ID: 6, Preço: US$ 168,00",
+        "White Gold Plated Princess, ID: 7, Preço: US$ 9,99",
+        "Pierced Owl Rose Gold Plated Stainless Steel Double, ID: 8, Preço: US$ 10,99"
+      ],
+      "veredito": "SUSTENTADA",
+      "alucinacao_numerica": false,
+      "justificativa": "Todas as informações de nome, ID e preço dos produtos informadas pelo agente estão perfeitamente alinhadas com os dados retornados pela ferramenta de catálogo."
+    }
+  }
+]

@@ -260,6 +260,10 @@ def processar_turno(
         resposta = conversar(agente, mensagem, THREAD_ID, callbacks=[handler])
         print(f"\nShopBot: {resposta}\n")
 
+        estado = agente.get_state({"configurable": {"thread_id": THREAD_ID}}).values
+        if "relatorios" in estado:
+            rota = " -> ".join(r["remetente"] for r in estado["relatorios"]) or "sem delegação"
+            print(discreto(f"[SUPERVISOR]: {rota} -> sintetizar | {estado['encerramento']}"))
         ferramentas = [passo["ferramenta"] for passo in handler.passos_turno]
         if juiz is None:
             print(discreto(f"[AUDITORIA JUIZ]: indisponível | Tools usadas: {ferramentas}"))
@@ -268,7 +272,6 @@ def processar_turno(
                 evidencias = handler.obter_evidencias_turno(
                     incluir_turnos_anteriores=JUIZ_INCLUI_HISTORICO
                 )
-                estado = agente.get_state({"configurable": {"thread_id": THREAD_ID}}).values
                 v = juiz.avaliar_turno(
                     mensagem, resposta, evidencias,
                     contexto_usuario=historico_usuario_para_juiz(estado["messages"]),
