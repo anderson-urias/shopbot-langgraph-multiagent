@@ -1,7 +1,9 @@
 # Índice de evidências
 
 Organização adotada pelo aluno após etapa 3. Consulte os relatórios de cada
-etapa para o contexto; nomes etapa 4 são sugeridos, não arquivos já criados.
+etapa para o contexto; os JSONs e traces das etapas 4 e 5 foram
+conferidos e organizados pelo aluno. Screenshots complementares
+listadas abaixo são pendências da revisão final.
 
 | Etapa | Arquivo | Conteúdo |
 |---|---|---|
@@ -25,3 +27,26 @@ etapa para o contexto; nomes etapa 4 são sugeridos, não arquivos já criados.
 
 Não versionar .env, dados privados, logs brutos de clientes, chaves ou
 tokens. Salvar somente evidências inspecionadas e devidamente nomeadas.
+
+## Etapa 5 — avaliações e traces conferidos
+
+| Arquivo | Evidência |
+|---|---|
+| evidencias/avaliacoes/avaliacao_etapa5.json | Seis cenários reais: consenso, autonomia, confirmação, operador, rejeição e IFA controlado |
+| evidencias/avaliacoes/comparacao_frameworks_etapa5.json | Pareceres, divergência, scores e equivalência LangGraph/CrewAI |
+| evidencias/avaliacoes/avaliacao_etapa5_dummy.json | 6/6 cenários offline, rotulados dummy |
+| evidencias/traces_langsmith/etapa5/etapa5_agenttool_consenso.json | Rota, AgentTool Catálogo, agentes de decisão e consenso ponderado |
+| evidencias/traces_langsmith/etapa5/etapa5_ifa_autonomia.json | Auditoria PASS e escrita automática no carrinho |
+| evidencias/traces_langsmith/etapa5/etapa5_hitl_cliente_pausa.json | Confirmação antes de criação de pedido |
+| evidencias/traces_langsmith/etapa5/etapa5_hitl_cliente_retomada.json | Escrita autorizada e resultado da transação |
+| evidencias/traces_langsmith/etapa5/etapa5_modificacao_pausa.json | Proposta de alteração do pedido, IFA e pausa |
+| evidencias/traces_langsmith/etapa5/etapa5_modificacao_retomada.json | Operador aprova e altera pedido para duas unidades |
+| evidencias/traces_langsmith/etapa5/etapa5_cancelamento_pausa.json | Proposta de cancelamento, IFA e pausa |
+| evidencias/traces_langsmith/etapa5/etapa5_cancelamento_rejeicao.json | Operador rejeita; estado inalterado |
+| evidencias/traces_langsmith/etapa5/etapa5_ifa_desvio_controlado.json | Input e FAIL do auditor isolado |
+| evidencias/screenshots/etapa5_supabase_comercial.png | Tabelas e registros de teste, sem chaves ou dados privados |
+
+Os nove traces da etapa 5 contêm 23 runs LLM; as três retomadas não
+contêm chamadas LLM. A API hierárquica real é opcional e não consta
+das evidências validadas pelo aluno. Gerar screenshots complementares
+na revisão final, conforme combinado.

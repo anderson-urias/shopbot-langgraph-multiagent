@@ -27,13 +27,13 @@ class EstadoAPI(EntradaAPI, SaidaAPI):
     pass
 
 
-def criar_grafo_api(*, modelo=None, juiz=None, ferramentas_por_especialista=None):
+def criar_grafo_api(*, modelo=None, juiz=None, ferramentas_por_especialista=None, hierarquico=False):
     # Somente o grafo externo recebe o checkpointer gerenciado do servidor.
     # Para esta fatia, cada chamada é uma consulta independente: não transporta
     # histórico de clientes nos inputs internos, mesmo na mesma thread.
     supervisor = criar_supervisor(modelo=modelo, juiz=juiz,
                                   ferramentas_por_especialista=ferramentas_por_especialista,
-                                  governado=True, somente_leitura=True,
+                                  governado=True, somente_leitura=True, hierarquico=hierarquico,
                                   checkpointer=False)
 
     def consultar(state: EntradaAPI, config: RunnableConfig):
@@ -50,7 +50,7 @@ def criar_grafo_api(*, modelo=None, juiz=None, ferramentas_por_especialista=None
     builder.add_node("consulta_governada", consultar)
     builder.add_edge(START, "consulta_governada")
     builder.add_edge("consulta_governada", END)
-    return builder.compile(name="ShopBotAPI")
+    return builder.compile(name="ShopBotAPIHierarquico" if hierarquico else "ShopBotAPI")
 
 
 def graph():
@@ -59,3 +59,15 @@ def graph():
         from agent.loja_demo_api import parametros_demo
         return criar_grafo_api(**parametros_demo())
     return criar_grafo_api()
+
+
+def graph_hierarquico():
+    """Fatia da arquitetura final, igualmente sem escrita nem credencial comercial."""
+    if os.getenv("SHOPBOT_API_DUMMY", "").lower() == "true":
+        from agent.loja_demo_hierarquia import parametros_dummy
+        from agent.loja_supervisor import distribuir_ferramentas
+        d = parametros_dummy()
+        return criar_grafo_api(modelo=d["modelo"], juiz=d["juiz"],
+                              ferramentas_por_especialista=distribuir_ferramentas(d["ferramentas_rede"]),
+                              hierarquico=True)
+    return criar_grafo_api(hierarquico=True)

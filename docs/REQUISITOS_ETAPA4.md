@@ -5,7 +5,7 @@ Fonte: requisitos_projeto_langgraph.md, seção 6.
 | Requisito | Implementação / evidência | Situação |
 |---|---|---|
 | Configurar deployment LangServe ou LangGraph Platform | langgraph.json; agent/loja_api.py; experiments/testar_api.py | Manifesto validado; dois runs locais reais success; sem hospedagem remota |
-| Observabilidade LangSmith em todo o sistema | Tracing das etapas anteriores, retrieval traceable, grafo/API, Client.evaluate | Experimento real registrado; exportar traces selecionados |
+| Observabilidade LangSmith em todo o sistema | Tracing das etapas anteriores, retrieval traceable, grafo/API, Client.evaluate | Experimento real registrado; quatro traces selecionados exportados e conferidos |
 | Datasets e avaliadores | experiments/avaliar_etapa4.py (cinco exemplos versionados) | Dataset criado e cinco exemplos avaliados no LangSmith |
 | Escolher tipo de avaliação conforme critério | LLM-as-judge independente, referência e heurísticas; revisão humana HITL da etapa 3 | Documentado e testado offline |
 | Resposta final, passo individual e trajetória | Quatro métricas de três níveis; JSON com detalhes e médias | 5/5 nas quatro métricas, médias 1,0 |

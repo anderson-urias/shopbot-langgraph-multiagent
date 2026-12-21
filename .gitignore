@@ -78,3 +78,6 @@ data/governanca.lock
 
 # Estado local do LangGraph Agent Server
 .langgraph_api/
+data/dummy/
+data/hierarquico/
+.venv-crewai/

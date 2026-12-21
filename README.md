@@ -2,6 +2,29 @@
 
 O ShopBot é um assistente de e-commerce em CLI que consulta produtos, auxilia no carrinho e responde dúvidas sobre as políticas da loja. O projeto usa LangChain/LangGraph, Google Gemini, ferramentas externas, RAG com Supabase/PGVector (FAISS histórico) e auditoria das respostas.
 
+## Execução rápida para avaliação (sem chaves)
+
+Python 3.12, Linux. A variante final possui um modo offline que não
+requer conta, conexão externa nem arquivo .env.
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+python -m pip install -r requirements.txt -c constraints-etapa1.txt
+python main.py --dummy
+```
+
+Digite, por exemplo: `Recomende uma jaqueta considerando preço e avaliação.`,
+`Adicione exatamente 1 unidade do produto ID 3 ao meu carrinho.`,
+`Finalize a compra.` (aprovar ou rejeitar), `Mostre meus pedidos.` e `sair`.
+O modo dummy simula LLM, catálogo e RAG, mas executa o StateGraph, AgentTools,
+consenso, guardrails, checkpoints, HITL e persistência local. Não é
+evidência de qualidade de modelo ou execução real. Dados em data/dummy,
+separados dos dados reais. Também: `python -m experiments.avaliar_etapa5 --dummy`.
+
+Para execução real, siga [docs/ETAPA5.md](docs/ETAPA5.md), em particular o
+SQL comercial para Supabase e a configuração privada do .env.
+
 ## Pré-requisitos e configuração
 
 Use Python com `pip` e uma chave da API Google Gemini. Na raiz do projeto, instale as dependências:
@@ -100,3 +123,22 @@ Consulte `docs/ETAPA1.md` e `docs/REQUISITOS.md` para critérios e evidências.
 Instalação e configuração completas: [docs/ETAPA4.md](docs/ETAPA4.md).
 Requisitos e evidências: [docs/REQUISITOS_ETAPA4.md](docs/REQUISITOS_ETAPA4.md).
 O servidor de desenvolvimento é privado/local; não exponha ao público sem autenticação e autorização.
+
+
+## Etapa 5 — Síntese Pattern-First
+
+Cinco arquiteturas preservadas por SHOPBOT_ARCH: react, reflexion,
+supervisor, governado, hierarquico. Na configuração final, use hierarquico,
+SHOPBOT_VECTOR_STORE=supabase e SHOPBOT_COMERCIAL_BACKEND=supabase.
+As variantes anteriores continuam com dados comerciais históricos
+em JSON. A arquitetura final usa banco próprio, não POST da FakeStoreAPI;
+não realiza pagamento real. Confirme o fechamento de compra, e delegue
+mudanças em pedidos registrados a um operador humano. Leia a auditoria
+de padrões, arquitetura, comparação e limites em
+[docs/ETAPA5.md](docs/ETAPA5.md).
+Matriz de requisitos: [docs/REQUISITOS_ETAPA5.md](docs/REQUISITOS_ETAPA5.md).
+Índice das evidências: [docs/EVIDENCIAS.md](docs/EVIDENCIAS.md).
+
+Avaliação real: `python -m experiments.avaliar_etapa5`.
+Comparação CrewAI (ambiente isolado) e API hierárquica somente leitura:
+consulte a seção 8 do relatório da etapa 5.

@@ -112,13 +112,15 @@ def exibir_progresso(no, dados):
 
 def solicitar_decisao(proposta):
     """A aprovação vem do terminal, não de texto enviado à LLM."""
-    print("\n[OPERADOR HUMANO] Confira a ferramenta e os argumentos da proposta.")
+    nivel = proposta.get("contexto_recurso", {}).get("autorizacao")
+    papel = {"cliente": "CLIENTE", "operador": "OPERADOR HUMANO", "administrador": "ADMINISTRADOR LOCAL"}.get(nivel, "OPERADOR HUMANO")
+    print(f"\n[{papel}] Confira a ferramenta e os argumentos da proposta.")
     print(json.dumps({k: v for k, v in proposta.items() if k != "snapshot"}, ensure_ascii=False, indent=2))
     while True:
-        escolha = input("aprovar / rejeitar / editar / sair: ").strip().lower()
+        escolha = input("aprovar / rejeitar / sair: " if nivel else "aprovar / rejeitar / editar / sair: ").strip().lower()
         if escolha == "sair":
             return None
-        if escolha not in {"aprovar", "rejeitar", "editar"}:
+        if escolha not in ({"aprovar", "rejeitar"} if nivel else {"aprovar", "rejeitar", "editar"}):
             print("Opção inválida.")
             continue
         decisao = {"operacao_id": proposta["operacao_id"], "acao": escolha, "argumentos": None}
@@ -146,10 +148,11 @@ def exibir_resposta(resposta):
     print("[SAÍDA ESTRUTURADA]", json.dumps(resposta.model_dump(exclude_none=True), ensure_ascii=False))
 
 
-def chat_governado(agente, thread_id, handler):
+def chat_governado(agente, thread_id, handler, *, data_dir=None, caminho_log="logs/trajetoria_tools.json"):
     """CLI da etapa 3; retoma inclusive após sair/reiniciar o processo."""
-    ctrl = ControladorGovernado(agente, thread_id, callbacks=[handler])
-    print("Modo governado: alterações dependem de autorização humana. Digite sair para encerrar.")
+    ctrl = ControladorGovernado(agente, thread_id, callbacks=[handler], data_dir=data_dir)
+    print("Modo hierárquico: autorização por risco. Digite sair para encerrar." if agente.name == "ShopBotHierarquico"
+          else "Modo governado: alterações dependem de autorização humana. Digite sair para encerrar.")
     while True:
         try:
             pausa = ctrl.pendencia()
@@ -170,7 +173,7 @@ def chat_governado(agente, thread_id, handler):
                     continue
                 resposta = ctrl.iniciar(entrada, exibir_progresso)
             exibir_resposta(resposta)
-            handler.salvar_trajetoria()
+            handler.salvar_trajetoria(caminho_log)
             if resposta.status != "aguardando_autorizacao":
                 handler.limpar_turno()
         except (EOFError, KeyboardInterrupt):
@@ -181,5 +184,5 @@ def chat_governado(agente, thread_id, handler):
         except Exception as exc:
             print(f"[FALLBACK HUMANO] {type(exc).__name__}: execução não concluída. Verifique o checkpoint e os registros.")
             break
-    handler.salvar_trajetoria()
+    handler.salvar_trajetoria(caminho_log)
     return 0

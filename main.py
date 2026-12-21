@@ -313,6 +313,9 @@ def processar_turno(
 # ---------------------------------------------------------------------------
 def main() -> int:
     configurar_terminal()
+    if "--dummy" in sys.argv or arquitetura_configurada() == "hierarquico":
+        from agent.loja_hierarquico import executar_cli_hierarquia
+        return executar_cli_hierarquia(dummy="--dummy" in sys.argv)
     memoria = inicializar_memoria_longo_prazo()
 
     exibir_cabecalho()

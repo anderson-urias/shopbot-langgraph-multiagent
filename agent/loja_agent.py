@@ -100,8 +100,8 @@ class ShopState(MessagesState):
 
 def arquitetura_configurada() -> str:
     arquitetura = os.getenv("SHOPBOT_ARCH", "react").lower()
-    if arquitetura not in {"react", "reflexion", "supervisor", "governado"}:
-        raise ValueError("SHOPBOT_ARCH deve ser react, reflexion, supervisor ou governado.")
+    if arquitetura not in {"react", "reflexion", "supervisor", "governado", "hierarquico"}:
+        raise ValueError("SHOPBOT_ARCH deve ser react, reflexion, supervisor, governado ou hierarquico.")
     return arquitetura
 
 
@@ -163,12 +163,15 @@ def historico_usuario_para_juiz(mensagens: list, max_tokens: int = CONTEXT_TOKEN
 
 
 def criar_agente(
-    checkpointer=None, *, arquitetura: Literal["react", "reflexion", "supervisor", "governado"] | None = None,
+    checkpointer=None, *, arquitetura: Literal["react", "reflexion", "supervisor", "governado", "hierarquico"] | None = None,
     modelo=None, ferramentas=None, juiz=None, max_revisoes: int = 1,
     max_tokens: int = CONTEXT_TOKENS,
 ):
     """Compõe o grafo; dependências injetáveis permitem executar testes sem APIs."""
     arquitetura = arquitetura or arquitetura_configurada()
+    if arquitetura == "hierarquico":
+        from agent.loja_hierarquico import criar_hierarquico
+        return criar_hierarquico(checkpointer, modelo=modelo, juiz=juiz)
     if arquitetura in {"supervisor", "governado"}:
         from agent.loja_supervisor import criar_supervisor, distribuir_ferramentas
         return criar_supervisor(checkpointer, modelo=modelo,
@@ -289,7 +292,7 @@ def get_agente(arquitetura=None):
 
 
 def conversar_com_trace(agente, mensagem: str, thread_id: str, callbacks=None):
-    if agente.name == "ShopBotGovernado":
+    if agente.name in {"ShopBotGovernado", "ShopBotHierarquico"}:
         raise RuntimeError("Use ControladorGovernado para iniciar/retomar o grafo governado.")
     config = {
         "configurable": {"thread_id": thread_id},

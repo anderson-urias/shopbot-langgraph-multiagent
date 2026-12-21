@@ -1,0 +1,2 @@
+# Instalar em venv independente para não alterar dependências LangGraph.
+crewai==1.15.54

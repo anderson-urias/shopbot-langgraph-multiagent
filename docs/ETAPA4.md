@@ -224,7 +224,7 @@ foi construído nem publicado container remoto. Em 20/12/2026 (horário local), 
 - Dois runs success no mesmo Assistant/Thread via servidor local com LLM e tools reais: Sedex (2 a 4 dias úteis, três trechos, distância 0,6257) e Mens Cotton Jacket (US$ 55,99, taxa 5,68, R$ 318,02; Catálogo → Comercial). Ambos consulta_concluida, SUSTENTADA e tarefas A2A completed.
 - Regressão: sem histórico CONTRADITA; com a autodeclaração SUSTENTADA, alucinação numérica false nas duas avaliações. Não foi repetida a escrita original.
 - Limitação observada: a síntese oferece adicionar produto ao carrinho mesmo na fatia somente leitura. Não houve alteração indevida; a comunicação deve explicitar o escopo.
-- JSONs reais analisados: evidencias/avaliacoes/avaliacao_etapa4.json, api_etapa4.json e regressao_juiz_etapa4.json. Exportações dos traces e screenshots conforme índice docs/EVIDENCIAS.md; screenshots reunidas na revisão final. Não afirmar hospedagem pública.
+- JSONs reais analisados: evidencias/avaliacoes/avaliacao_etapa4.json, api_etapa4.json e regressao_juiz_etapa4.json. Quatro traces exportados e conferidos em 21/12/2026: dois runs do Agent Server e dois cenários de regressão com/sem histórico, organizados conforme docs/EVIDENCIAS.md. Screenshots complementares serão reunidas na revisão final. Não afirmar hospedagem pública.
 
 ## 7. Fontes
 

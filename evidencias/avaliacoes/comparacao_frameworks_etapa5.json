@@ -1,0 +1,137 @@
+{
+  "fixture": "Candidatos de teste fixos, sem APIs/LLM; comparação de mecanismos de coordenação",
+  "equivalencia": true,
+  "langgraph": {
+    "framework": "LangGraph",
+    "latencia_s": 0.00382,
+    "resultado": {
+      "status": "sucesso",
+      "pesos": {
+        "economia": 0.55,
+        "qualidade": 0.45
+      },
+      "pareceres": {
+        "economia": {
+          "agente": "economia",
+          "scores": {
+            "3": 0.0,
+            "16": 1.0,
+            "17": 0.6144393241167434
+          },
+          "preferido": 16,
+          "justificativa": "Menor preço em USD; normalização relativa ao conjunto."
+        },
+        "qualidade": {
+          "agente": "qualidade",
+          "scores": {
+            "3": 0.9400000000000001,
+            "16": 0.58,
+            "17": 0.76
+          },
+          "preferido": 3,
+          "justificativa": "Maior avaliação publicada no catálogo (0–5). Não é garantia de qualidade."
+        }
+      },
+      "scores_ponderados": {
+        "3": 0.423,
+        "16": 0.811,
+        "17": 0.67994163
+      },
+      "divergencia": true,
+      "produto_recomendado": {
+        "id": 16,
+        "titulo": "Lock and Love Women's Removable Hooded Faux Leather Moto Biker Jacket",
+        "preco_usd": 29.95,
+        "nota": 2.9
+      },
+      "criterio": "Máximo score ponderado; desempate pelo menor ID. Pesos normativos, não calibrados.",
+      "candidatos": [
+        {
+          "id": 3,
+          "titulo": "Mens Cotton Jacket",
+          "preco_usd": 55.99,
+          "nota": 4.7
+        },
+        {
+          "id": 16,
+          "titulo": "Lock and Love Women's Removable Hooded Faux Leather Moto Biker Jacket",
+          "preco_usd": 29.95,
+          "nota": 2.9
+        },
+        {
+          "id": 17,
+          "titulo": "Rain Jacket Women Windbreaker Striped Climbing Raincoats",
+          "preco_usd": 39.99,
+          "nota": 3.8
+        }
+      ]
+    }
+  },
+  "crewai": {
+    "framework": "CrewAI Flow",
+    "latencia_s": 31.19914,
+    "resultado": {
+      "status": "sucesso",
+      "pesos": {
+        "economia": 0.55,
+        "qualidade": 0.45
+      },
+      "pareceres": {
+        "economia": {
+          "agente": "economia",
+          "scores": {
+            "3": 0.0,
+            "16": 1.0,
+            "17": 0.6144393241167434
+          },
+          "preferido": 16,
+          "justificativa": "Menor preço em USD; normalização relativa ao conjunto."
+        },
+        "qualidade": {
+          "agente": "qualidade",
+          "scores": {
+            "3": 0.9400000000000001,
+            "16": 0.58,
+            "17": 0.76
+          },
+          "preferido": 3,
+          "justificativa": "Maior avaliação publicada no catálogo (0–5). Não é garantia de qualidade."
+        }
+      },
+      "scores_ponderados": {
+        "3": 0.423,
+        "16": 0.811,
+        "17": 0.67994163
+      },
+      "divergencia": true,
+      "produto_recomendado": {
+        "id": 16,
+        "titulo": "Lock and Love Women's Removable Hooded Faux Leather Moto Biker Jacket",
+        "preco_usd": 29.95,
+        "nota": 2.9
+      },
+      "criterio": "Máximo score ponderado; desempate pelo menor ID. Pesos normativos, não calibrados.",
+      "candidatos": [
+        {
+          "id": 3,
+          "titulo": "Mens Cotton Jacket",
+          "preco_usd": 55.99,
+          "nota": 4.7
+        },
+        {
+          "id": 16,
+          "titulo": "Lock and Love Women's Removable Hooded Faux Leather Moto Biker Jacket",
+          "preco_usd": 29.95,
+          "nota": 2.9
+        },
+        {
+          "id": 17,
+          "titulo": "Rain Jacket Women Windbreaker Striped Climbing Raincoats",
+          "preco_usd": 39.99,
+          "nota": 3.8
+        }
+      ]
+    }
+  },
+  "criterio": "Mesmo contrato, pesos, pareceres, divergência e seleção; latências ilustrativas."
+}
