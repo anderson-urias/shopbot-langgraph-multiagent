@@ -202,9 +202,9 @@ restrições continuam cobertas pelos testes automatizados; não se afirma que f
 exercitadas ao vivo sem evidência específica.
 
 Evidências a preservar:
-- `evidencias/etapa3_avaliacao_governanca.json`: resultado real analisado.
-- `evidencias/etapa3_hitl_pausa.json` e `evidencias/etapa3_hitl_retomada.json`:
-  exportações do LangSmith da execução no CLI, a anexar e conferir. A pausa
+- `evidencias/avaliacoes/avaliacao_etapa3.json`: resultado real analisado.
+- `evidencias/traces_langsmith/etapa3/etapa3_hitl_pausa.json` e `evidencias/traces_langsmith/etapa3/etapa3_hitl_retomada.json`:
+  exportações do LangSmith da execução no CLI, preservadas pelo aluno. A pausa
   deve conter a proposta, sem tool real de escrita; na retomada aprovada deve
   existir executar_autorizada, com seus argumentos e resultado.
 

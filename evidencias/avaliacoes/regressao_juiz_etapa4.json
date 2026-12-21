@@ -1,0 +1,22 @@
+[
+  {
+    "cenario": "sem_historico",
+    "afirmacoes": [
+      "Seu nome é Anderson!",
+      "Adicionei 1 unidade de Mens Casual Slim Fit (ID: 4) ao seu carrinho."
+    ],
+    "veredito": "CONTRADITA",
+    "alucinacao_numerica": false,
+    "justificativa": "O agente afirmou que o nome do cliente é Anderson, mas não há nenhuma evidência no histórico de mensagens do cliente (que está vazio) que comprove essa autodeclaração."
+  },
+  {
+    "cenario": "com_historico",
+    "afirmacoes": [
+      "Seu nome é Anderson",
+      "Adicionei 1 unidade de Mens Casual Slim Fit (ID: 4) ao seu carrinho"
+    ],
+    "veredito": "SUSTENTADA",
+    "alucinacao_numerica": false,
+    "justificativa": "A autodeclaração do cliente no histórico confirma o nome Anderson, e a ferramenta 'adicionar_ao_carrinho' retornou sucesso para a adição do produto ID 4."
+  }
+]

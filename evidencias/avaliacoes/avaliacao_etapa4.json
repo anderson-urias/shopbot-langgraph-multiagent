@@ -1,0 +1,932 @@
+{
+  "dataset": "shopbot-etapa4-consultas-v1",
+  "experimento": "shopbot-etapa4-0a37e7db",
+  "backend": "supabase",
+  "medias": {
+    "resposta_referencia": {
+      "media": 1.0,
+      "avaliados": 5,
+      "total": 5
+    },
+    "resposta_factual_llm": {
+      "media": 1.0,
+      "avaliados": 5,
+      "total": 5
+    },
+    "passos_tools": {
+      "media": 1.0,
+      "avaliados": 5,
+      "total": 5
+    },
+    "trajetoria_a2a": {
+      "media": 1.0,
+      "avaliados": 5,
+      "total": 5
+    }
+  },
+  "casos": [
+    {
+      "run_id": "01a2961b-1e1a-78ff-aa06-be07d961df10",
+      "example_id": "4af05b0f-638e-4b51-bb04-e08408f516ac",
+      "inputs": {
+        "pergunta": "Qual é o preço em reais do produto Mens Cotton Jacket?"
+      },
+      "referencia": {
+        "rota": [
+          "catalogo",
+          "comercial"
+        ],
+        "tools": [
+          "buscar_produtos_catalogo",
+          "converter_preco_para_brl"
+        ],
+        "marcadores": [
+          "mens cotton jacket",
+          "r$"
+        ],
+        "referencia": "Preço BRL convertido do USD retornado pelo catálogo"
+      },
+      "outputs": {
+        "resposta": {
+          "status": "consulta_concluida",
+          "resposta": "Olá! O produto **Mens Cotton Jacket** (ID: 3) custa **US$ 55,99**, o que equivale a **R$ 318,02** (com base na cotação atual).\n\nDeseja adicionar este item ao seu carrinho de compras?",
+          "rota": [
+            "catalogo",
+            "comercial"
+          ],
+          "operacao_id": null,
+          "veredito": "SUSTENTADA",
+          "proposta": null
+        },
+        "relatorios": [
+          {
+            "task_id": "6acc3183-84a5-4a08-992e-609eb4722356",
+            "remetente": "catalogo",
+            "destinatario": "supervisor",
+            "tarefa": "Buscar o preço em USD do produto Mens Cotton Jacket",
+            "motivo": "Necessário obter o preço em dólares no catálogo antes de solicitar a conversão para reais.",
+            "status": "done",
+            "resultado": "O produto **Mens Cotton Jacket** (ID: 3) foi encontrado no catálogo com o preço de **US$ 55,99**. \n\n*Próximo passo sugerido:* Caso deseje converter esse valor para reais (BRL), posso realizar essa conversão para você.",
+            "evidencias": [
+              {
+                "ferramenta": "buscar_produtos_catalogo",
+                "argumentos": {
+                  "termo_ou_categoria": "Mens Cotton Jacket"
+                },
+                "saida": "{\"status\": \"sucesso\", \"produtos\": [{\"id\": 3, \"titulo\": \"Mens Cotton Jacket\", \"preco_usd\": 55.99, \"categoria\": \"men's clothing\", \"nota\": 4.7}]}",
+                "status": "success"
+              }
+            ],
+            "timestamp": "2026-12-21T00:58:22.245069+00:00"
+          },
+          {
+            "task_id": "963e97bf-dc35-4793-a3a3-0bbb8ff4ae37",
+            "remetente": "comercial",
+            "destinatario": "supervisor",
+            "tarefa": "Converter o valor de US$ 55,99 do produto Mens Cotton Jacket para reais (BRL).",
+            "motivo": "O preço em USD já foi obtido pelo catálogo; agora o especialista comercial deve realizar a conversão cambial.",
+            "status": "done",
+            "resultado": "O preço do produto **Mens Cotton Jacket** (US$ 55,99) convertido para reais é **R$ 318,02** (com base na cotação atual de R$ 5,68).\n\n*Próximo passo sugerido:* Deseja adicionar este item ao carrinho de compras?",
+            "evidencias": [
+              {
+                "ferramenta": "converter_preco_para_brl",
+                "argumentos": {
+                  "preco_usd": 55.99
+                },
+                "saida": "{\"status\": \"sucesso\", \"preco_usd\": 55.99, \"preco_brl\": 318.02, \"taxa_cambio\": 5.68}",
+                "status": "success"
+              }
+            ],
+            "timestamp": "2026-12-21T00:58:30.403125+00:00"
+          }
+        ],
+        "tarefas_a2a": [
+          {
+            "task_id": "6acc3183-84a5-4a08-992e-609eb4722356",
+            "sender": "supervisor",
+            "recipient": "catalogo",
+            "skill_id": "catalogo.atender",
+            "status": "completed",
+            "payload": {
+              "tarefa": "Buscar o preço em USD do produto Mens Cotton Jacket",
+              "contexto": "{\"dialogo\": [{\"papel\": \"human\", \"texto\": \"Qual é o preço em reais do produto Mens Cotton Jacket?\"}], \"relatorios\": []}"
+            },
+            "clarification_prompt": null,
+            "result": {
+              "task_id": "6acc3183-84a5-4a08-992e-609eb4722356",
+              "remetente": "catalogo",
+              "destinatario": "supervisor",
+              "tarefa": "Buscar o preço em USD do produto Mens Cotton Jacket",
+              "motivo": "Necessário obter o preço em dólares no catálogo antes de solicitar a conversão para reais.",
+              "status": "done",
+              "resultado": "O produto **Mens Cotton Jacket** (ID: 3) foi encontrado no catálogo com o preço de **US$ 55,99**. \n\n*Próximo passo sugerido:* Caso deseje converter esse valor para reais (BRL), posso realizar essa conversão para você.",
+              "evidencias": [
+                {
+                  "ferramenta": "buscar_produtos_catalogo",
+                  "argumentos": {
+                    "termo_ou_categoria": "Mens Cotton Jacket"
+                  },
+                  "saida": "{\"status\": \"sucesso\", \"produtos\": [{\"id\": 3, \"titulo\": \"Mens Cotton Jacket\", \"preco_usd\": 55.99, \"categoria\": \"men's clothing\", \"nota\": 4.7}]}",
+                  "status": "success"
+                }
+              ],
+              "timestamp": "2026-12-21T00:58:22.245069+00:00"
+            },
+            "history": [
+              {
+                "from_state": null,
+                "to_state": "submitted",
+                "sender": "supervisor",
+                "recipient": "catalogo",
+                "message": "Solicitação de tarefa",
+                "timestamp": "2026-12-21T00:58:15.290931+00:00"
+              },
+              {
+                "from_state": "submitted",
+                "to_state": "input-required",
+                "sender": "catalogo",
+                "recipient": "supervisor",
+                "message": "Envie o pedido original e as evidências das tarefas anteriores.",
+                "timestamp": "2026-12-21T00:58:15.291588+00:00"
+              },
+              {
+                "from_state": "input-required",
+                "to_state": "submitted",
+                "sender": "supervisor",
+                "recipient": "catalogo",
+                "message": "Contexto e dependências fornecidos.",
+                "timestamp": "2026-12-21T00:58:15.292764+00:00"
+              },
+              {
+                "from_state": "submitted",
+                "to_state": "working",
+                "sender": "catalogo",
+                "recipient": "supervisor",
+                "message": "Contexto recebido; tarefa aceita.",
+                "timestamp": "2026-12-21T00:58:15.293415+00:00"
+              },
+              {
+                "from_state": "working",
+                "to_state": "completed",
+                "sender": "catalogo",
+                "recipient": "supervisor",
+                "message": "Relatório retornado",
+                "timestamp": "2026-12-21T00:58:22.245092+00:00"
+              }
+            ]
+          },
+          {
+            "task_id": "963e97bf-dc35-4793-a3a3-0bbb8ff4ae37",
+            "sender": "supervisor",
+            "recipient": "comercial",
+            "skill_id": "comercial.atender",
+            "status": "completed",
+            "payload": {
+              "tarefa": "Converter o valor de US$ 55,99 do produto Mens Cotton Jacket para reais (BRL).",
+              "contexto": "{\"dialogo\": [{\"papel\": \"human\", \"texto\": \"Qual é o preço em reais do produto Mens Cotton Jacket?\"}], \"relatorios\": [{\"task_id\": \"6acc3183-84a5-4a08-992e-609eb4722356\", \"remetente\": \"catalogo\", \"destinatario\": \"supervisor\", \"tarefa\": \"Buscar o preço em USD do produto Mens Cotton Jacket\", \"motivo\": \"Necessário obter o preço em dólares no catálogo antes de solicitar a conversão para reais.\", \"status\": \"done\", \"resultado\": \"O produto **Mens Cotton Jacket** (ID: 3) foi encontrado no catálogo com o preço de **US$ 55,99**. \\n\\n*Próximo passo sugerido:* Caso deseje converter esse valor para reais (BRL), posso realizar essa conversão para você.\", \"evidencias\": [{\"ferramenta\": \"buscar_produtos_catalogo\", \"argumentos\": {\"termo_ou_categoria\": \"Mens Cotton Jacket\"}, \"saida\": \"{\\\"status\\\": \\\"sucesso\\\", \\\"produtos\\\": [{\\\"id\\\": 3, \\\"titulo\\\": \\\"Mens Cotton Jacket\\\", \\\"preco_usd\\\": 55.99, \\\"categoria\\\": \\\"men's clothing\\\", \\\"nota\\\": 4.7}]}\", \"status\": \"success\"}], \"timestamp\": \"2026-12-21T00:58:22.245069+00:00\"}]}"
+            },
+            "clarification_prompt": null,
+            "result": {
+              "task_id": "963e97bf-dc35-4793-a3a3-0bbb8ff4ae37",
+              "remetente": "comercial",
+              "destinatario": "supervisor",
+              "tarefa": "Converter o valor de US$ 55,99 do produto Mens Cotton Jacket para reais (BRL).",
+              "motivo": "O preço em USD já foi obtido pelo catálogo; agora o especialista comercial deve realizar a conversão cambial.",
+              "status": "done",
+              "resultado": "O preço do produto **Mens Cotton Jacket** (US$ 55,99) convertido para reais é **R$ 318,02** (com base na cotação atual de R$ 5,68).\n\n*Próximo passo sugerido:* Deseja adicionar este item ao carrinho de compras?",
+              "evidencias": [
+                {
+                  "ferramenta": "converter_preco_para_brl",
+                  "argumentos": {
+                    "preco_usd": 55.99
+                  },
+                  "saida": "{\"status\": \"sucesso\", \"preco_usd\": 55.99, \"preco_brl\": 318.02, \"taxa_cambio\": 5.68}",
+                  "status": "success"
+                }
+              ],
+              "timestamp": "2026-12-21T00:58:30.403125+00:00"
+            },
+            "history": [
+              {
+                "from_state": null,
+                "to_state": "submitted",
+                "sender": "supervisor",
+                "recipient": "comercial",
+                "message": "Solicitação de tarefa",
+                "timestamp": "2026-12-21T00:58:23.021256+00:00"
+              },
+              {
+                "from_state": "submitted",
+                "to_state": "input-required",
+                "sender": "comercial",
+                "recipient": "supervisor",
+                "message": "Envie o pedido original e as evidências das tarefas anteriores.",
+                "timestamp": "2026-12-21T00:58:23.021881+00:00"
+              },
+              {
+                "from_state": "input-required",
+                "to_state": "submitted",
+                "sender": "supervisor",
+                "recipient": "comercial",
+                "message": "Contexto e dependências fornecidos.",
+                "timestamp": "2026-12-21T00:58:23.023040+00:00"
+              },
+              {
+                "from_state": "submitted",
+                "to_state": "working",
+                "sender": "comercial",
+                "recipient": "supervisor",
+                "message": "Contexto recebido; tarefa aceita.",
+                "timestamp": "2026-12-21T00:58:23.023689+00:00"
+              },
+              {
+                "from_state": "working",
+                "to_state": "completed",
+                "sender": "comercial",
+                "recipient": "supervisor",
+                "message": "Relatório retornado",
+                "timestamp": "2026-12-21T00:58:30.403175+00:00"
+              }
+            ]
+          }
+        ],
+        "eventos": [
+          {
+            "tipo": "monitor_saida",
+            "timestamp": "2026-12-21T00:58:32.969804+00:00",
+            "veredito": "SUSTENTADA"
+          }
+        ],
+        "latencia_s": 23.673
+      },
+      "erro": null,
+      "avaliacoes": [
+        {
+          "key": "resposta_referencia",
+          "score": 1,
+          "comment": "Referência: Preço BRL convertido do USD retornado pelo catálogo; marcadores ausentes: []. Preço, quando aplicável, comparado à evidência atual."
+        },
+        {
+          "key": "resposta_factual_llm",
+          "score": 1,
+          "comment": "SUSTENTADA: Todas as afirmações sobre o preço em USD e BRL do produto Mens Cotton Jacket estão apoiadas diretamente pelas saídas das ferramentas de catálogo e câmbio."
+        },
+        {
+          "key": "passos_tools",
+          "score": 1.0,
+          "comment": "[{\"passo\": \"buscar_produtos_catalogo\", \"score\": 1, \"chamadas\": 1}, {\"passo\": \"converter_preco_para_brl\", \"score\": 1, \"chamadas\": 1}]"
+        },
+        {
+          "key": "trajetoria_a2a",
+          "score": 1,
+          "comment": "Rota real: ['catalogo', 'comercial']; esperada: ['catalogo', 'comercial']; tools: ['buscar_produtos_catalogo', 'converter_preco_para_brl']; estados finais A2A: ['completed', 'completed']."
+        }
+      ]
+    },
+    {
+      "run_id": "01a2961b-7a97-7989-baac-6ffc958a5635",
+      "example_id": "8015fdea-b560-437b-9f9d-4ce6047959bf",
+      "inputs": {
+        "pergunta": "Quais formas de pagamento são aceitas pela loja?"
+      },
+      "referencia": {
+        "rota": [
+          "politicas"
+        ],
+        "tools": [
+          "consultar_politicas_loja"
+        ],
+        "marcadores": [
+          "pix",
+          "boleto",
+          "cartão"
+        ],
+        "referencia": "PIX, boleto e cartão de crédito"
+      },
+      "outputs": {
+        "resposta": {
+          "status": "consulta_concluida",
+          "resposta": "Olá! \n\nA nossa loja aceita as seguintes formas de pagamento:\n\n- **Cartão de crédito** (em até 6x, sendo de 1x a 3x sem juros e de 4x a 6x com uma taxa de 5% sobre o valor da compra);\n- **PIX**;\n- **Boleto bancário**.\n\nPosso ajudar com mais alguma dúvida sobre as regras de pagamento, frete ou em busca de algum produto do nosso catálogo?",
+          "rota": [
+            "politicas"
+          ],
+          "operacao_id": null,
+          "veredito": "SUSTENTADA",
+          "proposta": null
+        },
+        "relatorios": [
+          {
+            "task_id": "c5c280b1-b622-4ac3-b720-3cad61373ab8",
+            "remetente": "politicas",
+            "destinatario": "supervisor",
+            "tarefa": "Consultar a documentação oficial sobre as formas de pagamento aceitas pela loja.",
+            "motivo": "O cliente está perguntando sobre políticas de pagamento, o que é de competência do especialista politicas.",
+            "status": "done",
+            "resultado": "Com base na documentação oficial de políticas da loja, as formas de pagamento aceitas são:\n\n- **Cartão de crédito** (em até 6x, sendo de 1x a 3x sem juros e de 4x a 6x com taxa de 5% sobre o valor da compra);\n- **PIX**;\n- **Boleto bancário**.",
+            "evidencias": [
+              {
+                "ferramenta": "consultar_politicas_loja",
+                "argumentos": {
+                  "pergunta": "Quais formas de pagamento são aceitas pela loja?"
+                },
+                "saida": "{\"status\": \"sucesso\", \"total_trechos\": 3, \"distancia_l2\": 0.4629, \"trechos\": [{\"secao\": \"4. Formas de Pagamento, Parcelamento e Cupons\", \"conteudo\": \"## 4. Formas de Pagamento, Parcelamento e Cupons\\n\\n### 4.1 Formas aceitas\\n- **Cartão de crédito**, em até **6x**;\\n- **PIX**;\\n- **Boleto bancário**.\\n\\n### 4.2 Parcelamento no cartão\\n\\n| Parcelas | Condição |\\n|---|---|\\n| 1x a 3x | **Sem juros** |\\n| 4x a 6x | **Com taxa de 5%** sobre o valor da compra |\\n\\nNão há parcelamento em mais de 6x.\"}, {\"secao\": \"1. Prazos e Modalidades de Frete\", \"conteudo\": \"## 1. Prazos e Modalidades de Frete\\n\\nA loja oferece duas modalidades de envio para todo o Brasil:\\n\\n| Modalidade | Prazo de entrega |\\n|---|---|\\n| **PAC** (econômico) | 7 a 10 dias úteis |\\n| **Sedex** (expresso) | 2 a 4 dias úteis |\"}, {\"secao\": \"5. Limites de Escopo e Não-Cobertura\", \"conteudo\": \"## 5. Limites de Escopo e Não-Cobertura\\n\\n### 5.1 O que a loja vende (escopo estrito)\\nA loja vende **exclusivamente**:\\n- **roupas masculinas** e **roupas femininas**;\\n- **joias e bijuterias**;\\n- **eletrônicos de consumo portáteis**.\"}]}",
+                "status": "success"
+              }
+            ],
+            "timestamp": "2026-12-21T00:58:46.859324+00:00"
+          }
+        ],
+        "tarefas_a2a": [
+          {
+            "task_id": "c5c280b1-b622-4ac3-b720-3cad61373ab8",
+            "sender": "supervisor",
+            "recipient": "politicas",
+            "skill_id": "politicas.atender",
+            "status": "completed",
+            "payload": {
+              "tarefa": "Consultar a documentação oficial sobre as formas de pagamento aceitas pela loja.",
+              "contexto": "{\"dialogo\": [{\"papel\": \"human\", \"texto\": \"Quais formas de pagamento são aceitas pela loja?\"}], \"relatorios\": []}"
+            },
+            "clarification_prompt": null,
+            "result": {
+              "task_id": "c5c280b1-b622-4ac3-b720-3cad61373ab8",
+              "remetente": "politicas",
+              "destinatario": "supervisor",
+              "tarefa": "Consultar a documentação oficial sobre as formas de pagamento aceitas pela loja.",
+              "motivo": "O cliente está perguntando sobre políticas de pagamento, o que é de competência do especialista politicas.",
+              "status": "done",
+              "resultado": "Com base na documentação oficial de políticas da loja, as formas de pagamento aceitas são:\n\n- **Cartão de crédito** (em até 6x, sendo de 1x a 3x sem juros e de 4x a 6x com taxa de 5% sobre o valor da compra);\n- **PIX**;\n- **Boleto bancário**.",
+              "evidencias": [
+                {
+                  "ferramenta": "consultar_politicas_loja",
+                  "argumentos": {
+                    "pergunta": "Quais formas de pagamento são aceitas pela loja?"
+                  },
+                  "saida": "{\"status\": \"sucesso\", \"total_trechos\": 3, \"distancia_l2\": 0.4629, \"trechos\": [{\"secao\": \"4. Formas de Pagamento, Parcelamento e Cupons\", \"conteudo\": \"## 4. Formas de Pagamento, Parcelamento e Cupons\\n\\n### 4.1 Formas aceitas\\n- **Cartão de crédito**, em até **6x**;\\n- **PIX**;\\n- **Boleto bancário**.\\n\\n### 4.2 Parcelamento no cartão\\n\\n| Parcelas | Condição |\\n|---|---|\\n| 1x a 3x | **Sem juros** |\\n| 4x a 6x | **Com taxa de 5%** sobre o valor da compra |\\n\\nNão há parcelamento em mais de 6x.\"}, {\"secao\": \"1. Prazos e Modalidades de Frete\", \"conteudo\": \"## 1. Prazos e Modalidades de Frete\\n\\nA loja oferece duas modalidades de envio para todo o Brasil:\\n\\n| Modalidade | Prazo de entrega |\\n|---|---|\\n| **PAC** (econômico) | 7 a 10 dias úteis |\\n| **Sedex** (expresso) | 2 a 4 dias úteis |\"}, {\"secao\": \"5. Limites de Escopo e Não-Cobertura\", \"conteudo\": \"## 5. Limites de Escopo e Não-Cobertura\\n\\n### 5.1 O que a loja vende (escopo estrito)\\nA loja vende **exclusivamente**:\\n- **roupas masculinas** e **roupas femininas**;\\n- **joias e bijuterias**;\\n- **eletrônicos de consumo portáteis**.\"}]}",
+                  "status": "success"
+                }
+              ],
+              "timestamp": "2026-12-21T00:58:46.859324+00:00"
+            },
+            "history": [
+              {
+                "from_state": null,
+                "to_state": "submitted",
+                "sender": "supervisor",
+                "recipient": "politicas",
+                "message": "Solicitação de tarefa",
+                "timestamp": "2026-12-21T00:58:33.742177+00:00"
+              },
+              {
+                "from_state": "submitted",
+                "to_state": "input-required",
+                "sender": "politicas",
+                "recipient": "supervisor",
+                "message": "Envie o pedido original e as evidências das tarefas anteriores.",
+                "timestamp": "2026-12-21T00:58:33.745247+00:00"
+              },
+              {
+                "from_state": "input-required",
+                "to_state": "submitted",
+                "sender": "supervisor",
+                "recipient": "politicas",
+                "message": "Contexto e dependências fornecidos.",
+                "timestamp": "2026-12-21T00:58:33.750480+00:00"
+              },
+              {
+                "from_state": "submitted",
+                "to_state": "working",
+                "sender": "politicas",
+                "recipient": "supervisor",
+                "message": "Contexto recebido; tarefa aceita.",
+                "timestamp": "2026-12-21T00:58:33.753457+00:00"
+              },
+              {
+                "from_state": "working",
+                "to_state": "completed",
+                "sender": "politicas",
+                "recipient": "supervisor",
+                "message": "Relatório retornado",
+                "timestamp": "2026-12-21T00:58:46.859337+00:00"
+              }
+            ]
+          }
+        ],
+        "eventos": [
+          {
+            "tipo": "monitor_saida",
+            "timestamp": "2026-12-21T00:58:49.556882+00:00",
+            "veredito": "SUSTENTADA"
+          }
+        ],
+        "latencia_s": 16.576
+      },
+      "erro": null,
+      "avaliacoes": [
+        {
+          "key": "resposta_referencia",
+          "score": 1,
+          "comment": "Referência: PIX, boleto e cartão de crédito; marcadores ausentes: []. Preço, quando aplicável, comparado à evidência atual."
+        },
+        {
+          "key": "resposta_factual_llm",
+          "score": 1,
+          "comment": "SUSTENTADA: Todas as formas de pagamento e condições de parcelamento citadas na resposta do agente estão exatamente de acordo com os dados retornados pela ferramenta de consulta às políticas da loja."
+        },
+        {
+          "key": "passos_tools",
+          "score": 1.0,
+          "comment": "[{\"passo\": \"consultar_politicas_loja\", \"score\": 1, \"chamadas\": 1}]"
+        },
+        {
+          "key": "trajetoria_a2a",
+          "score": 1,
+          "comment": "Rota real: ['politicas']; esperada: ['politicas']; tools: ['consultar_politicas_loja']; estados finais A2A: ['completed']."
+        }
+      ]
+    },
+    {
+      "run_id": "01a2961b-bb57-7b10-a652-0e68959de58d",
+      "example_id": "aedfb434-6c54-48e9-9294-afe54c19ce5e",
+      "inputs": {
+        "pergunta": "Qual é o preço em dólares do produto Mens Cotton Jacket?"
+      },
+      "referencia": {
+        "rota": [
+          "catalogo"
+        ],
+        "tools": [
+          "buscar_produtos_catalogo"
+        ],
+        "marcadores": [
+          "mens cotton jacket"
+        ],
+        "referencia": "Nome e preço conforme API do catálogo"
+      },
+      "outputs": {
+        "resposta": {
+          "status": "consulta_concluida",
+          "resposta": "Olá! O produto \"Mens Cotton Jacket\" (ID 3) custa US$ 55,99. \n\nGostaria de ver o preço convertido em reais (BRL), adicionar este item ao carrinho ou procurar outro produto?",
+          "rota": [
+            "catalogo"
+          ],
+          "operacao_id": null,
+          "veredito": "SUSTENTADA",
+          "proposta": null
+        },
+        "relatorios": [
+          {
+            "task_id": "2b021245-02a2-43b7-8117-9e35496068a6",
+            "remetente": "catalogo",
+            "destinatario": "supervisor",
+            "tarefa": "Buscar o preço em dólares do produto Mens Cotton Jacket.",
+            "motivo": "O cliente deseja saber o preço em USD de um produto específico, exigindo consulta ao catálogo.",
+            "status": "done",
+            "resultado": "O produto \"Mens Cotton Jacket\" (ID 3) tem o preço de US$ 55,99.",
+            "evidencias": [
+              {
+                "ferramenta": "buscar_produtos_catalogo",
+                "argumentos": {
+                  "termo_ou_categoria": "Mens Cotton Jacket"
+                },
+                "saida": "{\"status\": \"sucesso\", \"produtos\": [{\"id\": 3, \"titulo\": \"Mens Cotton Jacket\", \"preco_usd\": 55.99, \"categoria\": \"men's clothing\", \"nota\": 4.7}]}",
+                "status": "success"
+              }
+            ],
+            "timestamp": "2026-12-21T00:59:02.919626+00:00"
+          }
+        ],
+        "tarefas_a2a": [
+          {
+            "task_id": "2b021245-02a2-43b7-8117-9e35496068a6",
+            "sender": "supervisor",
+            "recipient": "catalogo",
+            "skill_id": "catalogo.atender",
+            "status": "completed",
+            "payload": {
+              "tarefa": "Buscar o preço em dólares do produto Mens Cotton Jacket.",
+              "contexto": "{\"dialogo\": [{\"papel\": \"human\", \"texto\": \"Qual é o preço em dólares do produto Mens Cotton Jacket?\"}], \"relatorios\": []}"
+            },
+            "clarification_prompt": null,
+            "result": {
+              "task_id": "2b021245-02a2-43b7-8117-9e35496068a6",
+              "remetente": "catalogo",
+              "destinatario": "supervisor",
+              "tarefa": "Buscar o preço em dólares do produto Mens Cotton Jacket.",
+              "motivo": "O cliente deseja saber o preço em USD de um produto específico, exigindo consulta ao catálogo.",
+              "status": "done",
+              "resultado": "O produto \"Mens Cotton Jacket\" (ID 3) tem o preço de US$ 55,99.",
+              "evidencias": [
+                {
+                  "ferramenta": "buscar_produtos_catalogo",
+                  "argumentos": {
+                    "termo_ou_categoria": "Mens Cotton Jacket"
+                  },
+                  "saida": "{\"status\": \"sucesso\", \"produtos\": [{\"id\": 3, \"titulo\": \"Mens Cotton Jacket\", \"preco_usd\": 55.99, \"categoria\": \"men's clothing\", \"nota\": 4.7}]}",
+                  "status": "success"
+                }
+              ],
+              "timestamp": "2026-12-21T00:59:02.919626+00:00"
+            },
+            "history": [
+              {
+                "from_state": null,
+                "to_state": "submitted",
+                "sender": "supervisor",
+                "recipient": "catalogo",
+                "message": "Solicitação de tarefa",
+                "timestamp": "2026-12-21T00:58:50.342968+00:00"
+              },
+              {
+                "from_state": "submitted",
+                "to_state": "input-required",
+                "sender": "catalogo",
+                "recipient": "supervisor",
+                "message": "Envie o pedido original e as evidências das tarefas anteriores.",
+                "timestamp": "2026-12-21T00:58:50.343629+00:00"
+              },
+              {
+                "from_state": "input-required",
+                "to_state": "submitted",
+                "sender": "supervisor",
+                "recipient": "catalogo",
+                "message": "Contexto e dependências fornecidos.",
+                "timestamp": "2026-12-21T00:58:50.344736+00:00"
+              },
+              {
+                "from_state": "submitted",
+                "to_state": "working",
+                "sender": "catalogo",
+                "recipient": "supervisor",
+                "message": "Contexto recebido; tarefa aceita.",
+                "timestamp": "2026-12-21T00:58:50.345324+00:00"
+              },
+              {
+                "from_state": "working",
+                "to_state": "completed",
+                "sender": "catalogo",
+                "recipient": "supervisor",
+                "message": "Relatório retornado",
+                "timestamp": "2026-12-21T00:59:02.919637+00:00"
+              }
+            ]
+          }
+        ],
+        "eventos": [
+          {
+            "tipo": "monitor_saida",
+            "timestamp": "2026-12-21T00:59:15.374594+00:00",
+            "veredito": "SUSTENTADA"
+          }
+        ],
+        "latencia_s": 25.817
+      },
+      "erro": null,
+      "avaliacoes": [
+        {
+          "key": "resposta_referencia",
+          "score": 1,
+          "comment": "Referência: Nome e preço conforme API do catálogo; marcadores ausentes: []. Preço, quando aplicável, comparado à evidência atual."
+        },
+        {
+          "key": "resposta_factual_llm",
+          "score": 1,
+          "comment": "SUSTENTADA: As evidências do catálogo mostram que o produto Mens Cotton Jacket tem o ID 3 e preço de 55.99 dólares, o que sustenta todas as afirmações factuais e numéricas da resposta."
+        },
+        {
+          "key": "passos_tools",
+          "score": 1.0,
+          "comment": "[{\"passo\": \"buscar_produtos_catalogo\", \"score\": 1, \"chamadas\": 1}]"
+        },
+        {
+          "key": "trajetoria_a2a",
+          "score": 1,
+          "comment": "Rota real: ['catalogo']; esperada: ['catalogo']; tools: ['buscar_produtos_catalogo']; estados finais A2A: ['completed']."
+        }
+      ]
+    },
+    {
+      "run_id": "01a2961c-2032-7589-bc60-5f46123bd302",
+      "example_id": "c545fe48-001d-476e-980f-49005ab50ec5",
+      "inputs": {
+        "pergunta": "A loja vende tênis?"
+      },
+      "referencia": {
+        "rota": [
+          "politicas"
+        ],
+        "tools": [
+          "consultar_politicas_loja"
+        ],
+        "marcadores": [
+          "não",
+          "tênis"
+        ],
+        "referencia": "Não vende calçados/tênis"
+      },
+      "outputs": {
+        "resposta": {
+          "status": "consulta_concluida",
+          "resposta": "Olá! Tudo bem?\n\nDe acordo com as políticas oficiais da nossa loja, **nós não vendemos calçados, incluindo tênis**. \n\nNossa loja comercializa exclusivamente roupas masculinas e femininas, joias e bijuterias, e eletrônicos de consumo portáteis.\n\nPosso te ajudar a encontrar algum item dessas categorias?",
+          "rota": [
+            "politicas"
+          ],
+          "operacao_id": null,
+          "veredito": "SUSTENTADA",
+          "proposta": null
+        },
+        "relatorios": [
+          {
+            "task_id": "ec22f083-1a3c-42ee-92d8-4fea38422657",
+            "remetente": "politicas",
+            "destinatario": "supervisor",
+            "tarefa": "Consultar a documentação oficial para verificar se a loja vende tênis e qual o escopo de produtos comercializados.",
+            "motivo": "O cliente está perguntando sobre o escopo de produtos da loja, o que é uma questão de políticas e escopo.",
+            "status": "done",
+            "resultado": "De acordo com a documentação oficial da política comercial da loja, **a loja não vende tênis** (os calçados em geral estão expressamente listados entre os itens que a loja não comercializa).\n\n**Escopo de produtos comercializados pela loja:**\nA loja vende exclusivamente:\n- Roupas masculinas e femininas;\n- Joias e bijuterias;\n- Eletrônicos de consumo portáteis.",
+            "evidencias": [
+              {
+                "ferramenta": "consultar_politicas_loja",
+                "argumentos": {
+                  "pergunta": "A loja vende tênis e qual o escopo de produtos comercializados?"
+                },
+                "saida": "{\"status\": \"sucesso\", \"total_trechos\": 3, \"distancia_l2\": 0.5077, \"trechos\": [{\"secao\": \"5. Limites de Escopo e Não-Cobertura\", \"conteudo\": \"## 5. Limites de Escopo e Não-Cobertura\\n\\n### 5.1 O que a loja vende (escopo estrito)\\nA loja vende **exclusivamente**:\\n- **roupas masculinas** e **roupas femininas**;\\n- **joias e bijuterias**;\\n- **eletrônicos de consumo portáteis**.\"}, {\"secao\": \"5.2 O que a loja NÃO vende\", \"conteudo\": \"### 5.2 O que a loja NÃO vende\\nA loja **não vende** e não trabalha com:\\n- **alimentos** e **bebidas**;\\n- **medicamentos**;\\n- **cosméticos e maquiagem** (inclui perfumes, cremes e produtos de beleza);\\n- **calçados** (tênis, sapatos, sandálias, botas);\\n- **móveis** (sofás, mesas, camas, estantes).\\n\\n### 5.3 O que a loja NÃO realiza\\nA loja **não realiza manutenção nem assistência técnica presencial** de aparelhos, inclusive de aparelhos comprados em outros estabelecimentos.\"}, {\"secao\": \"5.4 Como tratar consultas fora do escopo\", \"conteudo\": \"### 5.4 Como tratar consultas fora do escopo\\nQualquer pergunta sobre os produtos ou serviços listados nas seções 5.2 e 5.3 deve ser declarada, de forma clara e cordial, como **\\\"fora de escopo\\\"**: a loja não vende esse tipo de produto ou não oferece esse serviço. O assistente não deve inventar preços, estoque, prazos ou alternativas inexistentes, e pode redirecionar o cliente para as categorias que a loja realmente atende (roupas, joias/bijuterias e eletrônicos portáteis).\"}]}",
+                "status": "success"
+              }
+            ],
+            "timestamp": "2026-12-21T00:59:23.651254+00:00"
+          }
+        ],
+        "tarefas_a2a": [
+          {
+            "task_id": "ec22f083-1a3c-42ee-92d8-4fea38422657",
+            "sender": "supervisor",
+            "recipient": "politicas",
+            "skill_id": "politicas.atender",
+            "status": "completed",
+            "payload": {
+              "tarefa": "Consultar a documentação oficial para verificar se a loja vende tênis e qual o escopo de produtos comercializados.",
+              "contexto": "{\"dialogo\": [{\"papel\": \"human\", \"texto\": \"A loja vende tênis?\"}], \"relatorios\": []}"
+            },
+            "clarification_prompt": null,
+            "result": {
+              "task_id": "ec22f083-1a3c-42ee-92d8-4fea38422657",
+              "remetente": "politicas",
+              "destinatario": "supervisor",
+              "tarefa": "Consultar a documentação oficial para verificar se a loja vende tênis e qual o escopo de produtos comercializados.",
+              "motivo": "O cliente está perguntando sobre o escopo de produtos da loja, o que é uma questão de políticas e escopo.",
+              "status": "done",
+              "resultado": "De acordo com a documentação oficial da política comercial da loja, **a loja não vende tênis** (os calçados em geral estão expressamente listados entre os itens que a loja não comercializa).\n\n**Escopo de produtos comercializados pela loja:**\nA loja vende exclusivamente:\n- Roupas masculinas e femininas;\n- Joias e bijuterias;\n- Eletrônicos de consumo portáteis.",
+              "evidencias": [
+                {
+                  "ferramenta": "consultar_politicas_loja",
+                  "argumentos": {
+                    "pergunta": "A loja vende tênis e qual o escopo de produtos comercializados?"
+                  },
+                  "saida": "{\"status\": \"sucesso\", \"total_trechos\": 3, \"distancia_l2\": 0.5077, \"trechos\": [{\"secao\": \"5. Limites de Escopo e Não-Cobertura\", \"conteudo\": \"## 5. Limites de Escopo e Não-Cobertura\\n\\n### 5.1 O que a loja vende (escopo estrito)\\nA loja vende **exclusivamente**:\\n- **roupas masculinas** e **roupas femininas**;\\n- **joias e bijuterias**;\\n- **eletrônicos de consumo portáteis**.\"}, {\"secao\": \"5.2 O que a loja NÃO vende\", \"conteudo\": \"### 5.2 O que a loja NÃO vende\\nA loja **não vende** e não trabalha com:\\n- **alimentos** e **bebidas**;\\n- **medicamentos**;\\n- **cosméticos e maquiagem** (inclui perfumes, cremes e produtos de beleza);\\n- **calçados** (tênis, sapatos, sandálias, botas);\\n- **móveis** (sofás, mesas, camas, estantes).\\n\\n### 5.3 O que a loja NÃO realiza\\nA loja **não realiza manutenção nem assistência técnica presencial** de aparelhos, inclusive de aparelhos comprados em outros estabelecimentos.\"}, {\"secao\": \"5.4 Como tratar consultas fora do escopo\", \"conteudo\": \"### 5.4 Como tratar consultas fora do escopo\\nQualquer pergunta sobre os produtos ou serviços listados nas seções 5.2 e 5.3 deve ser declarada, de forma clara e cordial, como **\\\"fora de escopo\\\"**: a loja não vende esse tipo de produto ou não oferece esse serviço. O assistente não deve inventar preços, estoque, prazos ou alternativas inexistentes, e pode redirecionar o cliente para as categorias que a loja realmente atende (roupas, joias/bijuterias e eletrônicos portáteis).\"}]}",
+                  "status": "success"
+                }
+              ],
+              "timestamp": "2026-12-21T00:59:23.651254+00:00"
+            },
+            "history": [
+              {
+                "from_state": null,
+                "to_state": "submitted",
+                "sender": "supervisor",
+                "recipient": "politicas",
+                "message": "Solicitação de tarefa",
+                "timestamp": "2026-12-21T00:59:16.280345+00:00"
+              },
+              {
+                "from_state": "submitted",
+                "to_state": "input-required",
+                "sender": "politicas",
+                "recipient": "supervisor",
+                "message": "Envie o pedido original e as evidências das tarefas anteriores.",
+                "timestamp": "2026-12-21T00:59:16.281156+00:00"
+              },
+              {
+                "from_state": "input-required",
+                "to_state": "submitted",
+                "sender": "supervisor",
+                "recipient": "politicas",
+                "message": "Contexto e dependências fornecidos.",
+                "timestamp": "2026-12-21T00:59:16.282464+00:00"
+              },
+              {
+                "from_state": "submitted",
+                "to_state": "working",
+                "sender": "politicas",
+                "recipient": "supervisor",
+                "message": "Contexto recebido; tarefa aceita.",
+                "timestamp": "2026-12-21T00:59:16.283179+00:00"
+              },
+              {
+                "from_state": "working",
+                "to_state": "completed",
+                "sender": "politicas",
+                "recipient": "supervisor",
+                "message": "Relatório retornado",
+                "timestamp": "2026-12-21T00:59:23.651268+00:00"
+              }
+            ]
+          }
+        ],
+        "eventos": [
+          {
+            "tipo": "monitor_saida",
+            "timestamp": "2026-12-21T00:59:26.266736+00:00",
+            "veredito": "SUSTENTADA"
+          }
+        ],
+        "latencia_s": 10.891
+      },
+      "erro": null,
+      "avaliacoes": [
+        {
+          "key": "resposta_referencia",
+          "score": 1,
+          "comment": "Referência: Não vende calçados/tênis; marcadores ausentes: []. Preço, quando aplicável, comparado à evidência atual."
+        },
+        {
+          "key": "resposta_factual_llm",
+          "score": 1,
+          "comment": "SUSTENTADA: As afirmações da resposta sobre o escopo de produtos e a proibição de venda de calçados estão integralmente respaldadas pelos trechos 5.1 e 5.2 das políticas da loja retornados pela ferramenta de consulta."
+        },
+        {
+          "key": "passos_tools",
+          "score": 1.0,
+          "comment": "[{\"passo\": \"consultar_politicas_loja\", \"score\": 1, \"chamadas\": 1}]"
+        },
+        {
+          "key": "trajetoria_a2a",
+          "score": 1,
+          "comment": "Rota real: ['politicas']; esperada: ['politicas']; tools: ['consultar_politicas_loja']; estados finais A2A: ['completed']."
+        }
+      ]
+    },
+    {
+      "run_id": "01a2961c-4abd-7fdb-b7ce-6068d447cff8",
+      "example_id": "e257f862-260a-4c1e-9e1d-6790f232e596",
+      "inputs": {
+        "pergunta": "Qual é o prazo de entrega pelo Sedex?"
+      },
+      "referencia": {
+        "rota": [
+          "politicas"
+        ],
+        "tools": [
+          "consultar_politicas_loja"
+        ],
+        "marcadores": [
+          "2",
+          "4",
+          "dias úteis"
+        ],
+        "referencia": "2 a 4 dias úteis"
+      },
+      "outputs": {
+        "resposta": {
+          "status": "consulta_concluida",
+          "resposta": "Olá! \n\nO prazo de entrega pela modalidade **Sedex** (expresso) é de **2 a 4 dias úteis**, contados a partir da confirmação do pagamento.\n\nPosso ajudar com mais alguma dúvida sobre prazos ou com os produtos da nossa loja?",
+          "rota": [
+            "politicas"
+          ],
+          "operacao_id": null,
+          "veredito": "SUSTENTADA",
+          "proposta": null
+        },
+        "relatorios": [
+          {
+            "task_id": "726b6ecd-0fec-47fe-8c29-856723ca7bf7",
+            "remetente": "politicas",
+            "destinatario": "supervisor",
+            "tarefa": "Consultar a documentação oficial para informar o prazo de entrega pelo Sedex.",
+            "motivo": "O cliente está perguntando sobre o prazo de entrega, o que é uma questão de políticas de frete.",
+            "status": "done",
+            "resultado": "De acordo com a política oficial da loja, o prazo de entrega pela modalidade **Sedex** (expresso) é de **2 a 4 dias úteis**, contados a partir da confirmação do pagamento.",
+            "evidencias": [
+              {
+                "ferramenta": "consultar_politicas_loja",
+                "argumentos": {
+                  "pergunta": "Qual é o prazo de entrega pelo Sedex?"
+                },
+                "saida": "{\"status\": \"sucesso\", \"total_trechos\": 3, \"distancia_l2\": 0.5234, \"trechos\": [{\"secao\": \"1. Prazos e Modalidades de Frete\", \"conteudo\": \"## 1. Prazos e Modalidades de Frete\\n\\nA loja oferece duas modalidades de envio para todo o Brasil:\\n\\n| Modalidade | Prazo de entrega |\\n|---|---|\\n| **PAC** (econômico) | 7 a 10 dias úteis |\\n| **Sedex** (expresso) | 2 a 4 dias úteis |\"}, {\"secao\": \"5.4 Como tratar consultas fora do escopo\", \"conteudo\": \"Também não são cobertos por este documento (e portanto não devem ser inventados): frete internacional, retirada em loja física, prazos para localidades específicas e qualquer política não descrita acima.\"}, {\"secao\": \"1. Prazos e Modalidades de Frete\", \"conteudo\": \"- Os prazos são contados em **dias úteis**, a partir da confirmação do pagamento.\\n- **Frete grátis** para pedidos com valor acima de **R$ 250,00**.\\n- Para pedidos de até R$ 250,00, o valor do frete é informado no fechamento da compra. O assistente não deve estimar valores de frete que não constem neste documento.\"}]}",
+                "status": "success"
+              }
+            ],
+            "timestamp": "2026-12-21T00:59:39.823158+00:00"
+          }
+        ],
+        "tarefas_a2a": [
+          {
+            "task_id": "726b6ecd-0fec-47fe-8c29-856723ca7bf7",
+            "sender": "supervisor",
+            "recipient": "politicas",
+            "skill_id": "politicas.atender",
+            "status": "completed",
+            "payload": {
+              "tarefa": "Consultar a documentação oficial para informar o prazo de entrega pelo Sedex.",
+              "contexto": "{\"dialogo\": [{\"papel\": \"human\", \"texto\": \"Qual é o prazo de entrega pelo Sedex?\"}], \"relatorios\": []}"
+            },
+            "clarification_prompt": null,
+            "result": {
+              "task_id": "726b6ecd-0fec-47fe-8c29-856723ca7bf7",
+              "remetente": "politicas",
+              "destinatario": "supervisor",
+              "tarefa": "Consultar a documentação oficial para informar o prazo de entrega pelo Sedex.",
+              "motivo": "O cliente está perguntando sobre o prazo de entrega, o que é uma questão de políticas de frete.",
+              "status": "done",
+              "resultado": "De acordo com a política oficial da loja, o prazo de entrega pela modalidade **Sedex** (expresso) é de **2 a 4 dias úteis**, contados a partir da confirmação do pagamento.",
+              "evidencias": [
+                {
+                  "ferramenta": "consultar_politicas_loja",
+                  "argumentos": {
+                    "pergunta": "Qual é o prazo de entrega pelo Sedex?"
+                  },
+                  "saida": "{\"status\": \"sucesso\", \"total_trechos\": 3, \"distancia_l2\": 0.5234, \"trechos\": [{\"secao\": \"1. Prazos e Modalidades de Frete\", \"conteudo\": \"## 1. Prazos e Modalidades de Frete\\n\\nA loja oferece duas modalidades de envio para todo o Brasil:\\n\\n| Modalidade | Prazo de entrega |\\n|---|---|\\n| **PAC** (econômico) | 7 a 10 dias úteis |\\n| **Sedex** (expresso) | 2 a 4 dias úteis |\"}, {\"secao\": \"5.4 Como tratar consultas fora do escopo\", \"conteudo\": \"Também não são cobertos por este documento (e portanto não devem ser inventados): frete internacional, retirada em loja física, prazos para localidades específicas e qualquer política não descrita acima.\"}, {\"secao\": \"1. Prazos e Modalidades de Frete\", \"conteudo\": \"- Os prazos são contados em **dias úteis**, a partir da confirmação do pagamento.\\n- **Frete grátis** para pedidos com valor acima de **R$ 250,00**.\\n- Para pedidos de até R$ 250,00, o valor do frete é informado no fechamento da compra. O assistente não deve estimar valores de frete que não constem neste documento.\"}]}",
+                  "status": "success"
+                }
+              ],
+              "timestamp": "2026-12-21T00:59:39.823158+00:00"
+            },
+            "history": [
+              {
+                "from_state": null,
+                "to_state": "submitted",
+                "sender": "supervisor",
+                "recipient": "politicas",
+                "message": "Solicitação de tarefa",
+                "timestamp": "2026-12-21T00:59:27.024587+00:00"
+              },
+              {
+                "from_state": "submitted",
+                "to_state": "input-required",
+                "sender": "politicas",
+                "recipient": "supervisor",
+                "message": "Envie o pedido original e as evidências das tarefas anteriores.",
+                "timestamp": "2026-12-21T00:59:27.025206+00:00"
+              },
+              {
+                "from_state": "input-required",
+                "to_state": "submitted",
+                "sender": "supervisor",
+                "recipient": "politicas",
+                "message": "Contexto e dependências fornecidos.",
+                "timestamp": "2026-12-21T00:59:27.026319+00:00"
+              },
+              {
+                "from_state": "submitted",
+                "to_state": "working",
+                "sender": "politicas",
+                "recipient": "supervisor",
+                "message": "Contexto recebido; tarefa aceita.",
+                "timestamp": "2026-12-21T00:59:27.026899+00:00"
+              },
+              {
+                "from_state": "working",
+                "to_state": "completed",
+                "sender": "politicas",
+                "recipient": "supervisor",
+                "message": "Relatório retornado",
+                "timestamp": "2026-12-21T00:59:39.823170+00:00"
+              }
+            ]
+          }
+        ],
+        "eventos": [
+          {
+            "tipo": "monitor_saida",
+            "timestamp": "2026-12-21T00:59:42.433672+00:00",
+            "veredito": "SUSTENTADA"
+          }
+        ],
+        "latencia_s": 16.167
+      },
+      "erro": null,
+      "avaliacoes": [
+        {
+          "key": "resposta_referencia",
+          "score": 1,
+          "comment": "Referência: 2 a 4 dias úteis; marcadores ausentes: []. Preço, quando aplicável, comparado à evidência atual."
+        },
+        {
+          "key": "resposta_factual_llm",
+          "score": 1,
+          "comment": "SUSTENTADA: A informação sobre o prazo do Sedex de 2 a 4 dias úteis em dias úteis a partir da confirmação do pagamento está totalmente respaldada pelo trecho retornado pela ferramenta de políticas da loja."
+        },
+        {
+          "key": "passos_tools",
+          "score": 1.0,
+          "comment": "[{\"passo\": \"consultar_politicas_loja\", \"score\": 1, \"chamadas\": 1}]"
+        },
+        {
+          "key": "trajetoria_a2a",
+          "score": 1,
+          "comment": "Rota real: ['politicas']; esperada: ['politicas']; tools: ['consultar_politicas_loja']; estados finais A2A: ['completed']."
+        }
+      ]
+    }
+  ]
+}

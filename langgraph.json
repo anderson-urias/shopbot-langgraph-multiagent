@@ -1,0 +1,8 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "shopbot_consultas": "./agent/loja_api.py:graph"
+  },
+  "env": ".env",
+  "python_version": "3.12"
+}

@@ -11,7 +11,7 @@ Status: implementação inicial da etapa 1. As demais etapas serão detalhadas q
 | Classificar arquitetura em LLM Call, Chain ou Router | docs/ETAPA1.md | Justificativa escrita | Documentado |
 | ReAct explícito com ToolNode e tools_condition | criar_agente(arquitetura="react") | test_react_percorre_toolnode; traces reais | Validar trace real |
 | Alternativa Reflexion ou Plan-and-Execute | criar_agente(arquitetura="reflexion") | test_reflexion_corrige_sem_reexecutar_tools e test_reflexion_fallback_limitado | Teste determinístico disponível |
-| Comparar e justificar | experiments/comparar_arquiteturas.py | test_comparacao_controlada e logs/comparacao_etapa1.json | Comparação real pendente |
+| Comparar e justificar | experiments/comparar_arquiteturas.py | test_comparacao_controlada e evidencias/avaliacoes/comparacao_etapa1.json | Executada: 4/4 SUSTENTADA em cada arquitetura |
 | Otimização condicional de ferramentas | Mantidas as 12 ferramentas originais | Justificativa em docs/ETAPA1.md | Reavaliar se houver crescimento |
 | Regressão do juiz factual (erro de contexto real) | histórico de HumanMessages e distinção de fontes em agent/loja_eval.py | test_juiz_recebe_autodeclaracao_anterior e test_reflexion_passa_historico_ao_juiz; trace anterior salvo | Confirmar novo trace real |
 | Citação das fontes | docs/ETAPA1.md | Referências do curso e IA | Registrado |

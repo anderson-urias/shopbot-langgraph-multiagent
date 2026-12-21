@@ -161,12 +161,12 @@ def verificar_sistemas(memoria: Optional[Any]) -> tuple[list[tuple[str, str]], b
     # e não só na primeira pergunta sobre políticas.
     if chave_google:
         try:
-            from agent.loja_rag import ARQUIVO_POLITICA, get_vectorstore
+            from agent.loja_rag import ARQUIVO_POLITICA, backend_configurado, total_trechos_indexados
 
             if not ARQUIVO_POLITICA.exists():
                 raise FileNotFoundError(f"{ARQUIVO_POLITICA} não encontrado")
-            total = get_vectorstore().index.ntotal
-            status.append(("OK", f"RAG de políticas: {total} trechos indexados"))
+            total = total_trechos_indexados()
+            status.append(("OK", f"RAG de políticas: {backend_configurado()} | {total} trechos indexados"))
         except Exception as e:
             status.append(("!!", f"RAG de políticas indisponível ({type(e).__name__}: {e})"))
     else:

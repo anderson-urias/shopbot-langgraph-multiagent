@@ -176,9 +176,14 @@ def criar_especialista(papel, modelo, ferramentas, *, governado=False):
 
 
 def criar_supervisor(checkpointer=None, *, modelo=None, ferramentas_por_especialista=None,
-                     governado=False, data_dir=None, juiz=None):
+                     governado=False, data_dir=None, juiz=None, somente_leitura=False):
     modelo = modelo if modelo is not None else criar_llm()
     grupos = ferramentas_por_especialista if ferramentas_por_especialista is not None else distribuir_ferramentas()
+    if somente_leitura:
+        if not governado:
+            raise ValueError("Fatia de leitura exige monitor factual governado.")
+        permitidas = {"buscar_produtos_catalogo", "converter_preco_para_brl", "consultar_politicas_loja"}
+        grupos = {papel: [t for t in ts if t.name in permitidas] for papel, ts in grupos.items()}
     roteador = modelo.with_structured_output(DecisaoSupervisor)
     if governado:
         from agent.loja_a2a import A2ATask, A2ADiscoveryRegistry
@@ -230,6 +235,9 @@ def criar_supervisor(checkpointer=None, *, modelo=None, ferramentas_por_especial
                           "Quando o cliente pedir alteração, delegue a tarefa comercial; "
                           "o fluxo de autorização será tratado pelo código. "
                           "Diferencie consulta de solicitação explícita de alteração.")
+        if somente_leitura:
+            instrucao += (" Esta API só consulta catálogo, conversão cambial e políticas. "
+                          "Não delegue carrinho/pedidos nem alterações; finalize informando o limite.")
         decisao = roteador.invoke([
             SystemMessage(content=instrucao), HumanMessage(content=dados_compartilhados(state))
         ], config)
@@ -312,6 +320,9 @@ def criar_supervisor(checkpointer=None, *, modelo=None, ferramentas_por_especial
             "Não diga que executou uma nova operação e não invente dados. "
             "Não exponha detalhes internos da delegação ao cliente."
         )
+        if somente_leitura:
+            instrucao += (" Esta API é somente leitura: não consulta carrinho ou pedidos, não registra "
+                          "compras e não modifica dados. Informe essa limitação se solicitado.")
         resposta = modelo.invoke([
             SystemMessage(content=instrucao), HumanMessage(content=dados_compartilhados(state))
         ], config)
@@ -324,7 +335,7 @@ def criar_supervisor(checkpointer=None, *, modelo=None, ferramentas_por_especial
     builder.add_node("supervisor", supervisor_node)
     for papel in PAPEIS:
         builder.add_node(papel, wrapper(papel))
-        builder.add_edge(papel, "monitorar_operacao" if governado and papel == "comercial" else "supervisor")
+        builder.add_edge(papel, "monitorar_operacao" if governado and not somente_leitura and papel == "comercial" else "supervisor")
     builder.add_node("sintetizar", sintetizar)
     builder.add_edge(START, "preparar")
     builder.add_edge("preparar", "supervisor")
@@ -342,19 +353,20 @@ def criar_supervisor(checkpointer=None, *, modelo=None, ferramentas_por_especial
                                       {"complementar": "a2a_complementar", **{p: p for p in PAPEIS}})
         builder.add_edge("a2a_complementar", "a2a_negociar")
 
-        builder.add_node("monitorar_operacao", governanca.monitorar_operacao)
-        builder.add_node("autorizar", governanca.autorizar)
-        builder.add_node("executar_autorizada", governanca.executar)
-        builder.add_node("concluir_operacao", governanca.concluir_operacao)
         builder.add_node("monitorar_saida", governanca.monitorar_saida)
-        builder.add_conditional_edges("monitorar_operacao", lambda s: s["status_operacao"] or "consulta",
-                                      {"aguardando_autorizacao": "autorizar", "bloqueada": "concluir_operacao",
-                                       "consulta": "supervisor"})
-        builder.add_conditional_edges("autorizar", lambda s: s["status_operacao"],
-                                      {"autorizada": "executar_autorizada", "rejeitada": "concluir_operacao",
-                                       "bloqueada": "concluir_operacao"})
-        builder.add_edge("executar_autorizada", "concluir_operacao")
-        builder.add_edge("concluir_operacao", END)
+        if not somente_leitura:
+            builder.add_node("monitorar_operacao", governanca.monitorar_operacao)
+            builder.add_node("autorizar", governanca.autorizar)
+            builder.add_node("executar_autorizada", governanca.executar)
+            builder.add_node("concluir_operacao", governanca.concluir_operacao)
+            builder.add_conditional_edges("monitorar_operacao", lambda s: s["status_operacao"] or "consulta",
+                                          {"aguardando_autorizacao": "autorizar", "bloqueada": "concluir_operacao",
+                                           "consulta": "supervisor"})
+            builder.add_conditional_edges("autorizar", lambda s: s["status_operacao"],
+                                          {"autorizada": "executar_autorizada", "rejeitada": "concluir_operacao",
+                                           "bloqueada": "concluir_operacao"})
+            builder.add_edge("executar_autorizada", "concluir_operacao")
+            builder.add_edge("concluir_operacao", END)
         builder.add_edge("sintetizar", "monitorar_saida")
         builder.add_edge("monitorar_saida", END)
     else:

@@ -141,9 +141,9 @@ sem constituir um benchmark conclusivo de custo ou latência.
 
 Evidências (na pasta do projeto):
 
-- `evidencias/etapa2_cooperacao_supervisor.json`
-- `evidencias/etapa2_auditoria_factual.json`
-- `evidencias/etapa2_avaliacao_supervisor.json`
+- `evidencias/traces_langsmith/etapa2/etapa2_cooperacao_supervisor.json`
+- `evidencias/traces_langsmith/etapa2/etapa2_auditoria_factual.json`
+- `evidencias/avaliacoes/avaliacao_etapa2.json`
 
 Os resultados validam os cenários avaliados, mas não garantem ausência de falhas
 em outros contextos. A avaliação factual não garante completude absoluta.

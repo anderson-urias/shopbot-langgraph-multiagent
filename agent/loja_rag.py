@@ -1,5 +1,5 @@
 """
-loja_rag.py — RAG sobre a Política Comercial da loja (FAISS em memória).
+loja_rag.py — RAG da Política Comercial: Supabase/PGVector ou FAISS histórico.
 
 Responsabilidades:
   1. Ler knowledge/politica_loja.md e quebrar em trechos (RecursiveCharacterTextSplitter
@@ -28,6 +28,8 @@ from langchain_core.documents import Document
 from langchain_core.tools import tool
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langsmith import traceable
+from agent.loja_pgvector import SupabasePGVector
 from pydantic import BaseModel, Field
 
 load_dotenv()
@@ -120,26 +122,45 @@ def _get_embeddings() -> GoogleGenerativeAIEmbeddings:
     return GoogleGenerativeAIEmbeddings(model=EMBEDDING_MODEL)
 
 
-_VECTORSTORE: Optional[FAISS] = None
+_VECTORSTORE = None
+_VECTORSTORE_BACKEND = None
 _LOCK = threading.Lock()
 
 
-def get_vectorstore() -> FAISS:
-    """Constrói o índice na primeira chamada e reutiliza nas seguintes (singleton thread-safe)."""
-    global _VECTORSTORE
-    if _VECTORSTORE is None:
-        with _LOCK:
-            if _VECTORSTORE is None:  # checagem dupla: outra thread pode ter construído enquanto esperávamos
-                _VECTORSTORE = FAISS.from_documents(
-                    _carregar_documentos(),
-                    _get_embeddings(),
-                    normalize_L2=True,  # vetores unitários -> distâncias comparáveis entre consultas
-                )
+def backend_configurado():
+    backend = os.getenv("SHOPBOT_VECTOR_STORE", "faiss").lower()
+    if backend not in {"faiss", "supabase"}:
+        raise ValueError("SHOPBOT_VECTOR_STORE deve ser faiss ou supabase.")
+    return backend
+
+
+def get_vectorstore():
+    """Singleton por backend; o remoto não reindexa na inicialização."""
+    global _VECTORSTORE, _VECTORSTORE_BACKEND
+    backend = backend_configurado()
+    with _LOCK:
+        if _VECTORSTORE is None or _VECTORSTORE_BACKEND != backend:
+            documentos = _carregar_documentos()
+            embeddings = _get_embeddings()
+            if backend == "supabase":
+                _VECTORSTORE = SupabasePGVector(documentos, embeddings, EMBEDDING_MODEL)
+            else:
+                _VECTORSTORE = FAISS.from_documents(documentos, embeddings, normalize_L2=True)
+            _VECTORSTORE_BACKEND = backend
     return _VECTORSTORE
 
 
+def total_trechos_indexados():
+    store = get_vectorstore()
+    return store.total_trechos() if backend_configurado() == "supabase" else store.index.ntotal
+
+
+@traceable(name="Recuperação de políticas", run_type="retriever",
+           process_outputs=lambda resultados: {"documents": [
+               {"page_content": doc.page_content, "metadata": {**doc.metadata, "distancia_l2": float(dist), "backend": backend_configurado()}}
+               for doc, dist in (resultados or [])]})
 def buscar_trechos(pergunta: str, k: int = TOP_K) -> list[tuple[Document, float]]:
-    """Devolve [(Document, distância L2)] ordenado do mais próximo ao mais distante."""
+    """Devolve [(Document, distância L2 quadrática)] em ordem crescente."""
     return get_vectorstore().similarity_search_with_score(pergunta, k=k)
 
 
@@ -266,11 +287,17 @@ def calibrar() -> float:
 # ---------------------------------------------------------------------------
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Teste e calibração do RAG da loja")
+    parser.add_argument("--indexar", action="store_true", help="indexa o corpus no Supabase")
     parser.add_argument("--calibrar", action="store_true", help="calibra o limiar de distância")
     parser.add_argument("--consulta", type=str, help="executa a tool com uma pergunta")
     args = parser.parse_args()
 
-    if args.calibrar:
+    if args.indexar:
+        if backend_configurado() != "supabase":
+            parser.error("Configure SHOPBOT_VECTOR_STORE=supabase para indexar.")
+        store = get_vectorstore()
+        print(f"Corpus {store.corpus}: {store.indexar()} trechos no Supabase/PGVector.")
+    elif args.calibrar:
         calibrar()
     elif args.consulta:
         resposta = consultar_politicas_loja.invoke({"pergunta": args.consulta})

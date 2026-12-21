@@ -15,7 +15,6 @@ Fonte: requisitos_projeto_langgraph.md, seção 5.
 
 **Evidências:** 4/4 cenários reais aprovados em 20/12/2026, com checkpoint
 humano exercitado no experimento e no CLI normal. Resultado analisado:
-`evidencias/etapa3_avaliacao_governanca.json`. As traces de pausa e retomada
-do LangSmith ainda devem ser exportadas, preservadas e conferidas.
+`evidencias/avaliacoes/avaliacao_etapa3.json`. As exportações de pausa e retomada foram preservadas pelo aluno em evidencias/traces_langsmith/etapa3/.
 Os 35 testes automatizados no ambiente de desenvolvimento passaram.
 A análise específica de riscos e limitações permanece em docs/ETAPA3.md §6.

@@ -1,6 +1,6 @@
 # ShopBot — Assistente Multiagente de E-commerce (evolução em andamento)
 
-O ShopBot é um assistente de e-commerce em CLI que consulta produtos, auxilia no carrinho e responde dúvidas sobre as políticas da loja. O projeto usa LangChain/LangGraph, Google Gemini, ferramentas externas, RAG com FAISS e auditoria das respostas.
+O ShopBot é um assistente de e-commerce em CLI que consulta produtos, auxilia no carrinho e responde dúvidas sobre as políticas da loja. O projeto usa LangChain/LangGraph, Google Gemini, ferramentas externas, RAG com Supabase/PGVector (FAISS histórico) e auditoria das respostas.
 
 ## Pré-requisitos e configuração
 
@@ -42,7 +42,7 @@ No chat, use os comandos:
 - `main.py`: interface de chat no terminal.
 - `agent/loja_agent.py`: grafo explícito ReAct com `StateGraph`, `ToolNode`, `tools_condition` e `SqliteSaver`; variante Reflexion.
 - `agent/loja_tools.py`: 11 ferramentas para catálogo (FakeStoreAPI), conversão cambial e gestão local de carrinho e pedidos.
-- `agent/loja_rag.py`: consulta políticas em `knowledge/politica_loja.md` usando FAISS e limiar L2 configurável.
+- `agent/loja_rag.py`: consulta políticas em `knowledge/politica_loja.md` usando PGVector ou FAISS e limiar L2 quadrático configurável.
 - `agent/loja_eval.py`: registra trajetórias em `logs/trajetoria_tools.json` e avaliações do Juiz Factual em `logs/avaliacao_juiz.log`.
 - `agent/loja_memory.py`: implementa o perfil persistente do cliente, armazenado em `data/perfil_cliente.json`.
 
@@ -88,3 +88,15 @@ python -m experiments.comparar_arquiteturas
 
 Os testes Pytest usam dependências dummy sem APIs. A comparação real exige credenciais/serviços disponíveis.
 Consulte `docs/ETAPA1.md` e `docs/REQUISITOS.md` para critérios e evidências.
+
+## Etapa 4 — Infraestrutura, avaliação e monitoramento
+
+- `agent/loja_pgvector.py` e `sql/shopbot_pgvector.sql`: corpus versionado e busca vetorial persistente.
+- `agent/loja_api.py` e `langgraph.json`: Agent Server LangGraph, fatia governada somente leitura.
+- `experiments/avaliar_etapa4.py`: dataset registrado no LangSmith, resposta, ferramentas e trajetória A2A.
+- `experiments/testar_api.py`: smoke test de Assistants, Threads e Runs.
+- `experiments/regressao_juiz.py`: reprodução controlada do incidente factual real identificado na etapa 1.
+
+Instalação e configuração completas: [docs/ETAPA4.md](docs/ETAPA4.md).
+Requisitos e evidências: [docs/REQUISITOS_ETAPA4.md](docs/REQUISITOS_ETAPA4.md).
+O servidor de desenvolvimento é privado/local; não exponha ao público sem autenticação e autorização.

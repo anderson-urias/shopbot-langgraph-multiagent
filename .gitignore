@@ -75,3 +75,6 @@ data/*.sqlite3-*
 
 # Lock local do controlador governado
 data/governanca.lock
+
+# Estado local do LangGraph Agent Server
+.langgraph_api/
