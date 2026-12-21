@@ -72,3 +72,6 @@ logs/*.json
 # Checkpoints persistentes (contêm conversas de clientes)
 data/*.sqlite3
 data/*.sqlite3-*
+
+# Lock local do controlador governado
+data/governanca.lock

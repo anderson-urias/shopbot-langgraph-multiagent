@@ -137,9 +137,12 @@ def exibir_cabecalho() -> None:
     print("Comandos rápidos:")
     print("  sair        encerra o chat (salva os logs)")
     print("  ajuda       mostra exemplos de perguntas para testar")
-    print("  carrinho    mostra o carrinho (executa a ferramenta ver_carrinho)")
-    print("  pedidos     lista os pedidos já faturados")
-    print("  limpar_logs esvazia a pasta logs/ para novos testes")
+    if arquitetura_configurada() == "governado":
+        print("  [HITL]     decisões humanas no terminal (aprovar/rejeitar/editar)")
+    else:
+        print("  carrinho    mostra o carrinho (executa a ferramenta ver_carrinho)")
+        print("  pedidos     lista os pedidos já faturados")
+        print("  limpar_logs esvazia a pasta logs/ para novos testes")
     print("-" * 70)
 
 
@@ -328,6 +331,9 @@ def main() -> int:
         return 1
 
     handler = TrajetoriaCallbackHandler()
+    if arquitetura_configurada() == "governado":
+        from agent.loja_controlador import chat_governado
+        return chat_governado(agente, THREAD_ID, handler)
     try:
         juiz: Optional[JuizFactual] = JuizFactual()
     except Exception as e:  # o chat segue sem auditoria

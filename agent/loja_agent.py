@@ -100,8 +100,8 @@ class ShopState(MessagesState):
 
 def arquitetura_configurada() -> str:
     arquitetura = os.getenv("SHOPBOT_ARCH", "react").lower()
-    if arquitetura not in {"react", "reflexion", "supervisor"}:
-        raise ValueError("SHOPBOT_ARCH deve ser react, reflexion ou supervisor.")
+    if arquitetura not in {"react", "reflexion", "supervisor", "governado"}:
+        raise ValueError("SHOPBOT_ARCH deve ser react, reflexion, supervisor ou governado.")
     return arquitetura
 
 
@@ -163,16 +163,17 @@ def historico_usuario_para_juiz(mensagens: list, max_tokens: int = CONTEXT_TOKEN
 
 
 def criar_agente(
-    checkpointer=None, *, arquitetura: Literal["react", "reflexion", "supervisor"] | None = None,
+    checkpointer=None, *, arquitetura: Literal["react", "reflexion", "supervisor", "governado"] | None = None,
     modelo=None, ferramentas=None, juiz=None, max_revisoes: int = 1,
     max_tokens: int = CONTEXT_TOKENS,
 ):
     """Compõe o grafo; dependências injetáveis permitem executar testes sem APIs."""
     arquitetura = arquitetura or arquitetura_configurada()
-    if arquitetura == "supervisor":
+    if arquitetura in {"supervisor", "governado"}:
         from agent.loja_supervisor import criar_supervisor, distribuir_ferramentas
         return criar_supervisor(checkpointer, modelo=modelo,
-                                ferramentas_por_especialista=distribuir_ferramentas(ferramentas))
+                                ferramentas_por_especialista=distribuir_ferramentas(ferramentas),
+                                governado=arquitetura == "governado", juiz=juiz)
     if arquitetura not in {"react", "reflexion"}:
         raise ValueError(f"Arquitetura inválida: {arquitetura}")
     if max_revisoes < 0:
@@ -288,6 +289,8 @@ def get_agente(arquitetura=None):
 
 
 def conversar_com_trace(agente, mensagem: str, thread_id: str, callbacks=None):
+    if agente.name == "ShopBotGovernado":
+        raise RuntimeError("Use ControladorGovernado para iniciar/retomar o grafo governado.")
     config = {
         "configurable": {"thread_id": thread_id},
         "recursion_limit": 32,
@@ -296,6 +299,8 @@ def conversar_com_trace(agente, mensagem: str, thread_id: str, callbacks=None):
     if callbacks:
         config["callbacks"] = callbacks
     resultado = agente.invoke({"messages": [HumanMessage(content=mensagem)]}, config=config)
+    if "__interrupt__" in resultado:
+        raise RuntimeError("Autorização pendente: use o ControladorGovernado para retomar.")
     turno = mensagens_turno(resultado["messages"])
     ferramentas = [chamada["name"] for m in turno if isinstance(m, AIMessage) for chamada in m.tool_calls]
     if "relatorios" in resultado:

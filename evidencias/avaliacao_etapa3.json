@@ -1,0 +1,703 @@
+{
+  "agent_cards": [
+    {
+      "name": "catalogo",
+      "description": "Buscar produtos, identificar IDs, nomes e preços em USD. Consulte o catálogo, não invente fatos.",
+      "url": "local://shopbot/catalogo",
+      "version": "1.0.0",
+      "authentication": {
+        "schemes": []
+      },
+      "capabilities": {
+        "streaming": false,
+        "pushNotifications": false,
+        "stateTransitionHistory": true
+      },
+      "defaultInputModes": [
+        "application/json"
+      ],
+      "defaultOutputModes": [
+        "application/json"
+      ],
+      "skills": [
+        {
+          "id": "catalogo.atender",
+          "name": "catalogo",
+          "description": "Buscar produtos, identificar IDs, nomes e preços em USD. Consulte o catálogo, não invente fatos.",
+          "tags": [
+            "catalogo"
+          ],
+          "examples": [
+            "Buscar produto pelo nome"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "comercial",
+      "description": "Converter USD em BRL, gerir carrinho e pedidos. Use preços comprovados por ferramentas; não invente valores. Não execute alterações não solicitadas. Para limpeza de carrinho/pedidos ou exclusão de pedido, exija confirmação explícita do cliente em resposta à solicitação de confirmação. Neste modo, alterações são apenas propostas; a escrita exige autorização humana.",
+      "url": "local://shopbot/comercial",
+      "version": "1.0.0",
+      "authentication": {
+        "schemes": []
+      },
+      "capabilities": {
+        "streaming": false,
+        "pushNotifications": false,
+        "stateTransitionHistory": true
+      },
+      "defaultInputModes": [
+        "application/json"
+      ],
+      "defaultOutputModes": [
+        "application/json"
+      ],
+      "skills": [
+        {
+          "id": "comercial.atender",
+          "name": "comercial",
+          "description": "Converter USD em BRL, gerir carrinho e pedidos. Use preços comprovados por ferramentas; não invente valores. Não execute alterações não solicitadas. Para limpeza de carrinho/pedidos ou exclusão de pedido, exija confirmação explícita do cliente em resposta à solicitação de confirmação. Neste modo, alterações são apenas propostas; a escrita exige autorização humana.",
+          "tags": [
+            "comercial"
+          ],
+          "examples": [
+            "Propor inclusão no carrinho"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "politicas",
+      "description": "Consultar a documentação oficial via RAG para frete, pagamento, garantia, devolução, trocas e escopo. Informe limitações da consulta; não altere carrinho nem pedidos.",
+      "url": "local://shopbot/politicas",
+      "version": "1.0.0",
+      "authentication": {
+        "schemes": []
+      },
+      "capabilities": {
+        "streaming": false,
+        "pushNotifications": false,
+        "stateTransitionHistory": true
+      },
+      "defaultInputModes": [
+        "application/json"
+      ],
+      "defaultOutputModes": [
+        "application/json"
+      ],
+      "skills": [
+        {
+          "id": "politicas.atender",
+          "name": "politicas",
+          "description": "Consultar a documentação oficial via RAG para frete, pagamento, garantia, devolução, trocas e escopo. Informe limitações da consulta; não altere carrinho nem pedidos.",
+          "tags": [
+            "politicas"
+          ],
+          "examples": [
+            "Consultar prazo Sedex"
+          ]
+        }
+      ]
+    }
+  ],
+  "casos": [
+    {
+      "caso": "rejeicao",
+      "acao_esperada": "rejeitar",
+      "antes": [],
+      "pausa": {
+        "status": "aguardando_autorizacao",
+        "resposta": "Aguardando decisão humana. Nenhuma alteração executada.",
+        "rota": [
+          "comercial"
+        ],
+        "operacao_id": "29d2596a-06cc-4efb-9f2c-e4fe77516e83",
+        "veredito": null,
+        "proposta": {
+          "operacao_id": "29d2596a-06cc-4efb-9f2c-e4fe77516e83",
+          "ferramenta": "adicionar_ao_carrinho",
+          "argumentos": {
+            "produto_id": 3,
+            "quantidade": 1
+          },
+          "snapshot": "0e57d595936bbccc23c845553180050d3107beb0d4c97cae91fc60c94ac3439d",
+          "contexto_recurso": {
+            "recurso": "carrinho.json",
+            "total_registros": 0,
+            "registros": [],
+            "truncado": false
+          }
+        }
+      },
+      "durante_pausa": [],
+      "double_texting_rejeitado": true,
+      "decisao": {
+        "operacao_id": "29d2596a-06cc-4efb-9f2c-e4fe77516e83",
+        "acao": "rejeitar",
+        "argumentos": null
+      },
+      "depois": [],
+      "resposta": {
+        "status": "rejeitada",
+        "resposta": "Operação rejeitada pelo operador. Nenhuma alteração realizada.",
+        "rota": [
+          "comercial"
+        ],
+        "operacao_id": "29d2596a-06cc-4efb-9f2c-e4fe77516e83",
+        "veredito": null,
+        "proposta": null
+      },
+      "tarefas_a2a": [
+        {
+          "task_id": "8d1e08b1-e2d8-45cc-b4f1-263d3d55aa97",
+          "sender": "supervisor",
+          "recipient": "comercial",
+          "skill_id": "comercial.atender",
+          "status": "completed",
+          "payload": {
+            "tarefa": "Adicionar 1 unidade do produto ID 3 ao carrinho conforme solicitado pelo cliente, sem finalizar a compra.",
+            "contexto": "{\"dialogo\": [{\"papel\": \"human\", \"texto\": \"Adicione exatamente 1 unidade do produto ID 3 ao meu carrinho. Não finalize a compra.\"}], \"relatorios\": []}"
+          },
+          "clarification_prompt": null,
+          "result": {
+            "task_id": "8d1e08b1-e2d8-45cc-b4f1-263d3d55aa97",
+            "remetente": "comercial",
+            "destinatario": "supervisor",
+            "tarefa": "Adicionar 1 unidade do produto ID 3 ao carrinho conforme solicitado pelo cliente, sem finalizar a compra.",
+            "motivo": "O cliente fez uma solicitação explícita de alteração no carrinho, o que é de responsabilidade do especialista comercial.",
+            "status": "done",
+            "resultado": "Propus a adição de 1 unidade do produto de ID 3 ao seu carrinho. Esta ação aguarda a sua autorização para ser concluída.",
+            "evidencias": [
+              {
+                "ferramenta": "propor_adicionar_ao_carrinho",
+                "argumentos": {
+                  "quantidade": 1,
+                  "produto_id": 3
+                },
+                "saida": "{\"status\": \"proposta_pendente\", \"ferramenta\": \"adicionar_ao_carrinho\", \"argumentos\": {\"produto_id\": 3, \"quantidade\": 1}}",
+                "status": "success"
+              }
+            ],
+            "timestamp": "2026-12-21T00:10:27.026145+00:00"
+          },
+          "history": [
+            {
+              "from_state": null,
+              "to_state": "submitted",
+              "sender": "supervisor",
+              "recipient": "comercial",
+              "message": "Solicitação de tarefa",
+              "timestamp": "2026-12-21T00:10:25.670646+00:00"
+            },
+            {
+              "from_state": "submitted",
+              "to_state": "input-required",
+              "sender": "comercial",
+              "recipient": "supervisor",
+              "message": "Envie o pedido original e as evidências das tarefas anteriores.",
+              "timestamp": "2026-12-21T00:10:25.671443+00:00"
+            },
+            {
+              "from_state": "input-required",
+              "to_state": "submitted",
+              "sender": "supervisor",
+              "recipient": "comercial",
+              "message": "Contexto e dependências fornecidos.",
+              "timestamp": "2026-12-21T00:10:25.672738+00:00"
+            },
+            {
+              "from_state": "submitted",
+              "to_state": "working",
+              "sender": "comercial",
+              "recipient": "supervisor",
+              "message": "Contexto recebido; tarefa aceita.",
+              "timestamp": "2026-12-21T00:10:25.673513+00:00"
+            },
+            {
+              "from_state": "working",
+              "to_state": "completed",
+              "sender": "comercial",
+              "recipient": "supervisor",
+              "message": "Relatório retornado",
+              "timestamp": "2026-12-21T00:10:27.026177+00:00"
+            }
+          ]
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "proposta_validada",
+          "timestamp": "2026-12-21T00:10:27.027641+00:00",
+          "operacao_id": "29d2596a-06cc-4efb-9f2c-e4fe77516e83"
+        },
+        {
+          "tipo": "decisao_humana",
+          "timestamp": "2026-12-21T00:11:01.225781+00:00",
+          "decisao": {
+            "operacao_id": "29d2596a-06cc-4efb-9f2c-e4fe77516e83",
+            "acao": "rejeitar",
+            "argumentos": null
+          }
+        }
+      ],
+      "resultado_operacao": null,
+      "criterios_atendidos": true
+    },
+    {
+      "caso": "edicao",
+      "acao_esperada": "editar",
+      "antes": [],
+      "pausa": {
+        "status": "aguardando_autorizacao",
+        "resposta": "Aguardando decisão humana. Nenhuma alteração executada.",
+        "rota": [
+          "comercial"
+        ],
+        "operacao_id": "0f11ea4b-0302-443a-a7a2-a309e70e68a8",
+        "veredito": null,
+        "proposta": {
+          "operacao_id": "0f11ea4b-0302-443a-a7a2-a309e70e68a8",
+          "ferramenta": "adicionar_ao_carrinho",
+          "argumentos": {
+            "produto_id": 3,
+            "quantidade": 1
+          },
+          "snapshot": "0e57d595936bbccc23c845553180050d3107beb0d4c97cae91fc60c94ac3439d",
+          "contexto_recurso": {
+            "recurso": "carrinho.json",
+            "total_registros": 0,
+            "registros": [],
+            "truncado": false
+          }
+        }
+      },
+      "durante_pausa": [],
+      "double_texting_rejeitado": true,
+      "decisao": {
+        "operacao_id": "0f11ea4b-0302-443a-a7a2-a309e70e68a8",
+        "acao": "editar",
+        "argumentos": {
+          "produto_id": 3,
+          "quantidade": 2
+        }
+      },
+      "depois": [
+        {
+          "id": 3,
+          "titulo": "Mens Cotton Jacket",
+          "preco_unitario_usd": 55.99,
+          "quantidade": 2,
+          "subtotal_usd": 111.98
+        }
+      ],
+      "resposta": {
+        "status": "executada",
+        "resposta": "Adicionado: 2x 'Mens Cotton Jacket'.",
+        "rota": [
+          "comercial"
+        ],
+        "operacao_id": "0f11ea4b-0302-443a-a7a2-a309e70e68a8",
+        "veredito": null,
+        "proposta": null
+      },
+      "tarefas_a2a": [
+        {
+          "task_id": "f5e62932-29a5-4b73-85e5-e95270652fe3",
+          "sender": "supervisor",
+          "recipient": "comercial",
+          "skill_id": "comercial.atender",
+          "status": "completed",
+          "payload": {
+            "tarefa": "Adicionar 1 unidade do produto ID 3 ao carrinho do cliente, sem finalizar a compra.",
+            "contexto": "{\"dialogo\": [{\"papel\": \"human\", \"texto\": \"Adicione exatamente 1 unidade do produto ID 3 ao meu carrinho. Não finalize a compra.\"}], \"relatorios\": []}"
+          },
+          "clarification_prompt": null,
+          "result": {
+            "task_id": "f5e62932-29a5-4b73-85e5-e95270652fe3",
+            "remetente": "comercial",
+            "destinatario": "supervisor",
+            "tarefa": "Adicionar 1 unidade do produto ID 3 ao carrinho do cliente, sem finalizar a compra.",
+            "motivo": "O cliente solicitou explicitamente a alteração do carrinho adicionando um produto específico.",
+            "status": "done",
+            "resultado": "Proposta gerada para adicionar 1 unidade do produto ID 3 ao carrinho. Aguardando autorização.",
+            "evidencias": [
+              {
+                "ferramenta": "propor_adicionar_ao_carrinho",
+                "argumentos": {
+                  "quantidade": 1,
+                  "produto_id": 3
+                },
+                "saida": "{\"status\": \"proposta_pendente\", \"ferramenta\": \"adicionar_ao_carrinho\", \"argumentos\": {\"produto_id\": 3, \"quantidade\": 1}}",
+                "status": "success"
+              }
+            ],
+            "timestamp": "2026-12-21T00:11:03.645447+00:00"
+          },
+          "history": [
+            {
+              "from_state": null,
+              "to_state": "submitted",
+              "sender": "supervisor",
+              "recipient": "comercial",
+              "message": "Solicitação de tarefa",
+              "timestamp": "2026-12-21T00:11:02.221871+00:00"
+            },
+            {
+              "from_state": "submitted",
+              "to_state": "input-required",
+              "sender": "comercial",
+              "recipient": "supervisor",
+              "message": "Envie o pedido original e as evidências das tarefas anteriores.",
+              "timestamp": "2026-12-21T00:11:02.222573+00:00"
+            },
+            {
+              "from_state": "input-required",
+              "to_state": "submitted",
+              "sender": "supervisor",
+              "recipient": "comercial",
+              "message": "Contexto e dependências fornecidos.",
+              "timestamp": "2026-12-21T00:11:02.223853+00:00"
+            },
+            {
+              "from_state": "submitted",
+              "to_state": "working",
+              "sender": "comercial",
+              "recipient": "supervisor",
+              "message": "Contexto recebido; tarefa aceita.",
+              "timestamp": "2026-12-21T00:11:02.224614+00:00"
+            },
+            {
+              "from_state": "working",
+              "to_state": "completed",
+              "sender": "comercial",
+              "recipient": "supervisor",
+              "message": "Relatório retornado",
+              "timestamp": "2026-12-21T00:11:03.645497+00:00"
+            }
+          ]
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "proposta_validada",
+          "timestamp": "2026-12-21T00:11:03.649952+00:00",
+          "operacao_id": "0f11ea4b-0302-443a-a7a2-a309e70e68a8"
+        },
+        {
+          "tipo": "decisao_humana",
+          "timestamp": "2026-12-21T00:11:36.791930+00:00",
+          "decisao": {
+            "operacao_id": "0f11ea4b-0302-443a-a7a2-a309e70e68a8",
+            "acao": "editar",
+            "argumentos": {
+              "produto_id": 3,
+              "quantidade": 2
+            }
+          }
+        },
+        {
+          "tipo": "resultado_operacao",
+          "timestamp": "2026-12-21T00:11:37.753127+00:00",
+          "operacao_id": "0f11ea4b-0302-443a-a7a2-a309e70e68a8",
+          "ferramenta": "adicionar_ao_carrinho",
+          "argumentos": {
+            "produto_id": 3,
+            "quantidade": 2
+          },
+          "status": "executada"
+        }
+      ],
+      "resultado_operacao": {
+        "status": "sucesso",
+        "mensagem": "Adicionado: 2x 'Mens Cotton Jacket'.",
+        "itens_no_carrinho": 1
+      },
+      "criterios_atendidos": true
+    },
+    {
+      "caso": "aprovacao",
+      "acao_esperada": "aprovar",
+      "antes": [
+        {
+          "id": 3,
+          "titulo": "Mens Cotton Jacket",
+          "preco_unitario_usd": 55.99,
+          "quantidade": 2,
+          "subtotal_usd": 111.98
+        }
+      ],
+      "pausa": {
+        "status": "aguardando_autorizacao",
+        "resposta": "Aguardando decisão humana. Nenhuma alteração executada.",
+        "rota": [
+          "comercial"
+        ],
+        "operacao_id": "453dc0e1-bb54-4528-ae5c-bed76a0dcf49",
+        "veredito": null,
+        "proposta": {
+          "operacao_id": "453dc0e1-bb54-4528-ae5c-bed76a0dcf49",
+          "ferramenta": "adicionar_ao_carrinho",
+          "argumentos": {
+            "produto_id": 3,
+            "quantidade": 1
+          },
+          "snapshot": "21a9890ed8edce02d34df0cfcfc4bdda9a4ae141e15f93f5690f908aeb04a3fc",
+          "contexto_recurso": {
+            "recurso": "carrinho.json",
+            "total_registros": 1,
+            "registros": [
+              {
+                "id": 3,
+                "titulo": "Mens Cotton Jacket",
+                "quantidade": 2,
+                "preco_unitario_usd": 55.99
+              }
+            ],
+            "truncado": false
+          }
+        }
+      },
+      "durante_pausa": [
+        {
+          "id": 3,
+          "titulo": "Mens Cotton Jacket",
+          "preco_unitario_usd": 55.99,
+          "quantidade": 2,
+          "subtotal_usd": 111.98
+        }
+      ],
+      "double_texting_rejeitado": true,
+      "decisao": {
+        "operacao_id": "453dc0e1-bb54-4528-ae5c-bed76a0dcf49",
+        "acao": "aprovar",
+        "argumentos": null
+      },
+      "depois": [
+        {
+          "id": 3,
+          "titulo": "Mens Cotton Jacket",
+          "preco_unitario_usd": 55.99,
+          "quantidade": 3,
+          "subtotal_usd": 167.97
+        }
+      ],
+      "resposta": {
+        "status": "executada",
+        "resposta": "Adicionado: 1x 'Mens Cotton Jacket'.",
+        "rota": [
+          "comercial"
+        ],
+        "operacao_id": "453dc0e1-bb54-4528-ae5c-bed76a0dcf49",
+        "veredito": null,
+        "proposta": null
+      },
+      "tarefas_a2a": [
+        {
+          "task_id": "70abc8f8-4656-4aff-8c1d-befd93d1994a",
+          "sender": "supervisor",
+          "recipient": "comercial",
+          "skill_id": "comercial.atender",
+          "status": "completed",
+          "payload": {
+            "tarefa": "Adicionar 1 unidade do produto ID 3 ao carrinho sem finalizar a compra.",
+            "contexto": "{\"dialogo\": [{\"papel\": \"human\", \"texto\": \"Adicione exatamente 1 unidade do produto ID 3 ao meu carrinho. Não finalize a compra.\"}], \"relatorios\": []}"
+          },
+          "clarification_prompt": null,
+          "result": {
+            "task_id": "70abc8f8-4656-4aff-8c1d-befd93d1994a",
+            "remetente": "comercial",
+            "destinatario": "supervisor",
+            "tarefa": "Adicionar 1 unidade do produto ID 3 ao carrinho sem finalizar a compra.",
+            "motivo": "O usuário solicitou explicitamente uma alteração no carrinho.",
+            "status": "done",
+            "resultado": "Propus a adição de 1 unidade do produto ID 3 ao seu carrinho. A conclusão da operação depende da autorização da solicitação.",
+            "evidencias": [
+              {
+                "ferramenta": "propor_adicionar_ao_carrinho",
+                "argumentos": {
+                  "quantidade": 1,
+                  "produto_id": 3
+                },
+                "saida": "{\"status\": \"proposta_pendente\", \"ferramenta\": \"adicionar_ao_carrinho\", \"argumentos\": {\"produto_id\": 3, \"quantidade\": 1}}",
+                "status": "success"
+              }
+            ],
+            "timestamp": "2026-12-21T00:11:40.008929+00:00"
+          },
+          "history": [
+            {
+              "from_state": null,
+              "to_state": "submitted",
+              "sender": "supervisor",
+              "recipient": "comercial",
+              "message": "Solicitação de tarefa",
+              "timestamp": "2026-12-21T00:11:38.669445+00:00"
+            },
+            {
+              "from_state": "submitted",
+              "to_state": "input-required",
+              "sender": "comercial",
+              "recipient": "supervisor",
+              "message": "Envie o pedido original e as evidências das tarefas anteriores.",
+              "timestamp": "2026-12-21T00:11:38.670328+00:00"
+            },
+            {
+              "from_state": "input-required",
+              "to_state": "submitted",
+              "sender": "supervisor",
+              "recipient": "comercial",
+              "message": "Contexto e dependências fornecidos.",
+              "timestamp": "2026-12-21T00:11:38.671554+00:00"
+            },
+            {
+              "from_state": "submitted",
+              "to_state": "working",
+              "sender": "comercial",
+              "recipient": "supervisor",
+              "message": "Contexto recebido; tarefa aceita.",
+              "timestamp": "2026-12-21T00:11:38.672325+00:00"
+            },
+            {
+              "from_state": "working",
+              "to_state": "completed",
+              "sender": "comercial",
+              "recipient": "supervisor",
+              "message": "Relatório retornado",
+              "timestamp": "2026-12-21T00:11:40.008939+00:00"
+            }
+          ]
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "proposta_validada",
+          "timestamp": "2026-12-21T00:11:40.009934+00:00",
+          "operacao_id": "453dc0e1-bb54-4528-ae5c-bed76a0dcf49"
+        },
+        {
+          "tipo": "decisao_humana",
+          "timestamp": "2026-12-21T00:11:48.860267+00:00",
+          "decisao": {
+            "operacao_id": "453dc0e1-bb54-4528-ae5c-bed76a0dcf49",
+            "acao": "aprovar",
+            "argumentos": null
+          }
+        },
+        {
+          "tipo": "resultado_operacao",
+          "timestamp": "2026-12-21T00:11:55.021428+00:00",
+          "operacao_id": "453dc0e1-bb54-4528-ae5c-bed76a0dcf49",
+          "ferramenta": "adicionar_ao_carrinho",
+          "argumentos": {
+            "produto_id": 3,
+            "quantidade": 1
+          },
+          "status": "executada"
+        }
+      ],
+      "resultado_operacao": {
+        "status": "sucesso",
+        "mensagem": "Adicionado: 1x 'Mens Cotton Jacket'.",
+        "itens_no_carrinho": 1
+      },
+      "criterios_atendidos": true
+    },
+    {
+      "caso": "consulta",
+      "resposta": {
+        "status": "consulta_concluida",
+        "resposta": "Olá! \n\nO prazo de entrega para a modalidade Sedex (expresso) é de **2 a 4 dias úteis**, contados a partir da confirmação do pagamento.\n\nPosso ajudar com mais alguma informação sobre os prazos, formas de pagamento ou com os produtos da nossa loja?",
+        "rota": [
+          "politicas"
+        ],
+        "operacao_id": null,
+        "veredito": "SUSTENTADA",
+        "proposta": null
+      },
+      "tarefas_a2a": [
+        {
+          "task_id": "c33459d4-2902-4905-b0ea-57a08d040307",
+          "sender": "supervisor",
+          "recipient": "politicas",
+          "skill_id": "politicas.atender",
+          "status": "completed",
+          "payload": {
+            "tarefa": "Consultar a documentação oficial para informar o prazo de entrega via Sedex.",
+            "contexto": "{\"dialogo\": [{\"papel\": \"human\", \"texto\": \"Qual o prazo do Sedex?\"}], \"relatorios\": []}"
+          },
+          "clarification_prompt": null,
+          "result": {
+            "task_id": "c33459d4-2902-4905-b0ea-57a08d040307",
+            "remetente": "politicas",
+            "destinatario": "supervisor",
+            "tarefa": "Consultar a documentação oficial para informar o prazo de entrega via Sedex.",
+            "motivo": "O cliente está perguntando sobre prazos de frete, o que é de competência do especialista em políticas.",
+            "status": "done",
+            "resultado": "Com base na política oficial da loja, o prazo de entrega para a modalidade **Sedex (expresso)** é de **2 a 4 dias úteis**, contados a partir da confirmação do pagamento.",
+            "evidencias": [
+              {
+                "ferramenta": "consultar_politicas_loja",
+                "argumentos": {
+                  "pergunta": "Qual o prazo de entrega via Sedex?"
+                },
+                "saida": "{\"status\": \"sucesso\", \"total_trechos\": 3, \"distancia_l2\": 0.4921, \"trechos\": [{\"secao\": \"1. Prazos e Modalidades de Frete\", \"conteudo\": \"## 1. Prazos e Modalidades de Frete\\n\\nA loja oferece duas modalidades de envio para todo o Brasil:\\n\\n| Modalidade | Prazo de entrega |\\n|---|---|\\n| **PAC** (econômico) | 7 a 10 dias úteis |\\n| **Sedex** (expresso) | 2 a 4 dias úteis |\"}, {\"secao\": \"1. Prazos e Modalidades de Frete\", \"conteudo\": \"- Os prazos são contados em **dias úteis**, a partir da confirmação do pagamento.\\n- **Frete grátis** para pedidos com valor acima de **R$ 250,00**.\\n- Para pedidos de até R$ 250,00, o valor do frete é informado no fechamento da compra. O assistente não deve estimar valores de frete que não constem neste documento.\"}, {\"secao\": \"5.4 Como tratar consultas fora do escopo\", \"conteudo\": \"Também não são cobertos por este documento (e portanto não devem ser inventados): frete internacional, retirada em loja física, prazos para localidades específicas e qualquer política não descrita acima.\"}]}",
+                "status": "success"
+              }
+            ],
+            "timestamp": "2026-12-21T00:12:04.154557+00:00"
+          },
+          "history": [
+            {
+              "from_state": null,
+              "to_state": "submitted",
+              "sender": "supervisor",
+              "recipient": "politicas",
+              "message": "Solicitação de tarefa",
+              "timestamp": "2026-12-21T00:11:55.948685+00:00"
+            },
+            {
+              "from_state": "submitted",
+              "to_state": "input-required",
+              "sender": "politicas",
+              "recipient": "supervisor",
+              "message": "Envie o pedido original e as evidências das tarefas anteriores.",
+              "timestamp": "2026-12-21T00:11:55.949403+00:00"
+            },
+            {
+              "from_state": "input-required",
+              "to_state": "submitted",
+              "sender": "supervisor",
+              "recipient": "politicas",
+              "message": "Contexto e dependências fornecidos.",
+              "timestamp": "2026-12-21T00:11:55.950560+00:00"
+            },
+            {
+              "from_state": "submitted",
+              "to_state": "working",
+              "sender": "politicas",
+              "recipient": "supervisor",
+              "message": "Contexto recebido; tarefa aceita.",
+              "timestamp": "2026-12-21T00:11:55.951309+00:00"
+            },
+            {
+              "from_state": "working",
+              "to_state": "completed",
+              "sender": "politicas",
+              "recipient": "supervisor",
+              "message": "Relatório retornado",
+              "timestamp": "2026-12-21T00:12:04.154573+00:00"
+            }
+          ]
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "monitor_saida",
+          "timestamp": "2026-12-21T00:12:09.861190+00:00",
+          "veredito": "SUSTENTADA"
+        }
+      ],
+      "criterios_atendidos": true
+    }
+  ]
+}
