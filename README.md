@@ -1,8 +1,32 @@
 # ShopBot — Assistente Multiagente de E-commerce (evolução em andamento)
 
-O ShopBot é um assistente de e-commerce em CLI que consulta produtos, auxilia no carrinho e responde dúvidas sobre as políticas da loja. O projeto usa LangChain/LangGraph, Google Gemini, ferramentas externas, RAG com Supabase/PGVector (FAISS histórico) e auditoria das respostas.
+O ShopBot é um assistente de e-commerce com interface web e CLI que consulta produtos, auxilia no carrinho e responde dúvidas sobre as políticas da loja. O projeto usa LangChain/LangGraph, Google Gemini, ferramentas externas, RAG com Supabase/PGVector (FAISS histórico) e auditoria das respostas.
 
-## Execução rápida para avaliação (sem chaves)
+## Interface visual (etapa 5.1)
+
+A partir do venv principal, instale e execute:
+
+```bash
+python -m pip install -r requirements-streamlit.txt -c constraints-etapa1.txt
+python -m streamlit run app.py
+```
+
+Abra http://localhost:8501. O aplicativo começa em **Real · serviços
+configurados**, com o .env completo da etapa 5. Selecione
+**Demonstração · LLM real** com apenas a chave Gemini ou OpenAI
+(FakeStoreAPI e câmbio online, políticas por busca lexical e SQLite locais).
+O modo Demonstração requer internet, mas dispensa credenciais de Supabase
+e LangSmith. A alternativa offline
+acadêmica permanece no CLI e nos scripts de avaliação, não na interface. A barra lateral separa
+Cliente de Administração; confirmação de compra é do cliente, alterações
+e cancelamentos de pedidos registrados são do operador. A interface
+reutiliza o grafo hierárquico e os checkpoints, sem alterar os modos do
+CLI. O processamento ocorre em segundo plano, com mensagem imediata e
+progresso real do grafo; respostas só aparecem após validação. Trata-se
+de uma simulação local de papéis, sem autenticação.
+Veja [docs/ETAPA51.md](docs/ETAPA51.md) para configuração, roteiro e limites.
+
+## Execução rápida do CLI para avaliação (sem chaves)
 
 Python 3.12, Linux. A variante final possui um modo offline que não
 requer conta, conexão externa nem arquivo .env.

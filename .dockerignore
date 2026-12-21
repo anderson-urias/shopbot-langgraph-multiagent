@@ -13,3 +13,4 @@ evidencias
 *.pem
 *.key
 .venv-crewai
+.streamlit/secrets.toml

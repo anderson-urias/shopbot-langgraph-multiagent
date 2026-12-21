@@ -167,6 +167,24 @@ class GovernancaPorRisco(Governanca):
                                                   operacao_id=p.operacao_id, status=status, argumentos=args)}
 
 
+    def concluir_operacao(self, state):
+        """Continuidade comercial determinística, sem nova chamada ao modelo."""
+        from agent.loja_atendimento import mensagem_executada
+        status = state["status_operacao"]
+        if status == "executada":
+            return self.publicar(state, status, mensagem_executada(state))
+        if status == "rejeitada":
+            p = state["proposta"]
+            papel = RISCO[p["ferramenta"]]
+            texto = {
+                "cliente": "Você não confirmou a operação. Seu carrinho permanece inalterado.",
+                "operador": "O operador rejeitou a solicitação. Seu pedido permanece inalterado.",
+                "administrador": "O administrador rejeitou a solicitação. Seus pedidos permanecem inalterados.",
+            }[papel]
+            return self.publicar(state, status, texto)
+        # As mensagens de bloqueio e falha incerta preservam o comportamento anterior.
+        return super().concluir_operacao(state)
+
     def monitorar_saida(self, state):
         if state.get("encerramento") == "especialista_indisponivel":
             return {**self.publicar(state, "revisao_humana", state["rascunho"]),

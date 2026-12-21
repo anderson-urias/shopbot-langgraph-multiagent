@@ -81,3 +81,6 @@ data/governanca.lock
 data/dummy/
 data/hierarquico/
 .venv-crewai/
+# Checkpoints e estado comercial da interface Streamlit
+data/interface/
+.streamlit/secrets.toml

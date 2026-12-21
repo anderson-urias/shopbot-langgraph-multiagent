@@ -290,14 +290,22 @@ dummy no ambiente de desenvolvimento, não em execução real pelo
 aluno; a API governada já foi validada na etapa 4. Não alegar
 hospedagem pública ou qualidade universal com esta amostra.
 
-### 8.2. Complemento planejado (subetapa 5.1)
+### 8.2. Complemento implementado (subetapa 5.1)
 
-Interface Streamlit com áreas separadas de cliente e operador, sem
-autenticação real, reutilizando controlador, grafo e checkpoints.
-Além do modo real e do dummy offline, prevê-se um modo demonstração
-com LLM real e dependências comerciais/recuperação locais, exigindo
-somente chave do provedor escolhido. Este complemento ainda não
-foi implementado nem validado no fechamento da etapa 5 original.
+A interface Streamlit separa as áreas Cliente e Administração, sem
+autenticação real, com o mesmo controlador, grafo e checkpoints.
+A interface oferece Real e Demonstração com LLM real. Ambos consultam
+FakeStoreAPI e a API pública de câmbio. Demonstração utiliza recuperação
+lexical e SQLite locais; requer internet e somente a chave do provedor LLM.
+A alternativa offline permanece no CLI e nas avaliações acadêmicas.
+O worker local desacopla o processamento da interface. A suíte final
+de regressão obteve 72 testes aprovados no ambiente de desenvolvimento,
+com dependências externas simuladas. Em 21/12/2026, o aluno confirmou
+a validação funcional e visual dos modos Real e Demonstração com LLM real,
+incluindo o ajuste final que reutiliza as APIs públicas na Demonstração.
+A subetapa 5.1 está pronta para commit e tag; screenshots complementares,
+PDF técnico e vídeo permanecem para a revisão final. Consulte
+[ETAPA51.md](ETAPA51.md).
 
 ## 9. Fontes
 

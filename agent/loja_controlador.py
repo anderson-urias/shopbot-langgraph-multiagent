@@ -7,6 +7,7 @@ from langchain_core.messages import HumanMessage
 from langgraph.types import Command
 
 from agent.loja_governanca import BASE_DIR, DecisaoHumana, RespostaGovernada, mascarar_pii
+from agent.loja_atendimento import mensagem_pendencia
 
 
 class TurnoOcupado(RuntimeError):
@@ -68,7 +69,7 @@ class ControladorGovernado:
             proposta = pausa["proposta"]
             return RespostaGovernada(
                 status="aguardando_autorizacao",
-                resposta="Aguardando decisão humana. Nenhuma alteração executada.",
+                resposta=mensagem_pendencia(proposta),
                 operacao_id=proposta["operacao_id"], proposta=proposta,
                 rota=[r["remetente"] for r in estado.values["relatorios"]],
             )
@@ -88,7 +89,7 @@ class ControladorGovernado:
             # Antes de enviar ao modelo, checkpoints ou tracing.
             return self._executar({"messages": [HumanMessage(content=mascarar_pii(mensagem))]}, progresso)
 
-    def retomar(self, decisao, progresso=None):
+    def retomar(self, decisao, progresso=None, *, papel=None):
         with self.lock():
             pausa = self.interrupcao(self.estado())
             if not pausa:
@@ -96,6 +97,14 @@ class ControladorGovernado:
             d = DecisaoHumana.model_validate(decisao)
             if d.operacao_id != pausa["proposta"]["operacao_id"]:
                 raise ValueError("Decisão não pertence à operação pendente.")
+            # A interface web declara o papel local; nenhuma mensagem do cliente
+            # ou LLM pode selecionar esse papel. CLI histórico mantém o contrato.
+            if papel is not None:
+                esperado = pausa["proposta"]["contexto_recurso"].get("autorizacao")
+                if papel not in {"cliente", "operador"} or papel != esperado:
+                    raise ValueError("Este papel não pode decidir sobre a operação pendente.")
+                if d.acao not in {"aprovar", "rejeitar"}:
+                    raise ValueError("A interface web somente admite aprovação ou rejeição.")
             # A validação de argumentos e a autorização acontecem no nó do grafo.
             return self._executar(Command(resume=d.model_dump()), progresso)
 

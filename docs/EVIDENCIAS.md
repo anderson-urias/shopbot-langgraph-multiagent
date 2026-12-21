@@ -50,3 +50,14 @@ Os nove traces da etapa 5 contêm 23 runs LLM; as três retomadas não
 contêm chamadas LLM. A API hierárquica real é opcional e não consta
 das evidências validadas pelo aluno. Gerar screenshots complementares
 na revisão final, conforme combinado.
+
+## Etapa 5.1 — evidências sugeridas (pendentes)
+
+- `evidencias/screenshots/etapa51_cliente_consenso.png`: recomendação, pareceres e scores.
+- `evidencias/screenshots/etapa51_cliente_pausa.png`: alteração de pedido aguardando operador.
+- `evidencias/screenshots/etapa51_administracao_aprovacao.png`: retomada e pedido atualizado.
+- `evidencias/screenshots/etapa51_administracao_rejeicao.png`: cancelamento rejeitado.
+- Traces reais da interface, se necessários, em `evidencias/traces_langsmith/etapa51/`.
+
+Capturar apenas após validação e conferir se não há segredos nos dados.
+Não substituir nem misturar as evidências reais das etapas anteriores.

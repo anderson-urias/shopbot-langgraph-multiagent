@@ -23,8 +23,10 @@ Fonte: requisitos_projeto_langgraph.md, seção 7.
 - [x] Configurar SQL no Supabase do aluno e validar os seis cenários reais.
 - [x] Analisar avaliações real e dummy, comparação e nove traces (23 runs LLM); evidências organizadas pelo aluno.
 - [x] Atualizar esta tabela e ETAPA5.md com resultados efetivos.
-- [ ] Commit e tag da etapa 5 pelo aluno.
-- [ ] Subetapa 5.1 complementar: Streamlit e modo demonstração com LLM real.
+- [x] Commit e tag da etapa 5 pelo aluno.
+- [x] Subetapa 5.1 complementar: interface e modo demonstração implementados; testes offline.
+- [x] Validação visual e execução Real/Demonstração da interface confirmadas pelo aluno em 21/12/2026; 72 testes aprovados no ambiente de desenvolvimento.
+- [x] Código e documentação da subetapa 5.1 finalizados para commit e tag.
 - [ ] Revisão global de evidências, screenshots, PDF técnico e vídeo (seção 8).
 
 Não considerar documentação de implementação equivalente a prova de execução real.
