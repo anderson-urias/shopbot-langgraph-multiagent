@@ -18,7 +18,7 @@ O ShopBot original usa LangChain create_agent, que abstrai um ciclo ReAct e oper
 
 ## Executar
 1. Python 3.12 foi o ambiente usado para os testes. Instale dependências:
-   `python -m pip install -r requirements.txt -c constraints-etapa1.txt`
+   `python -m pip install -r requirements.txt`
 2. Testes sem APIs: `python -m pytest -q`.
 3. Configure o .env (consulte .env.example), preserve a chave Google de embeddings.
 4. CLI ReAct: `SHOPBOT_ARCH=react python main.py`.

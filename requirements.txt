@@ -16,3 +16,7 @@ langgraph-checkpoint-sqlite==3.2.0
 langchain-openai==1.8.11
 pytest==9.2.0
 langsmith==0.18.0
+langgraph-cli[inmem]==0.5.2
+langgraph-api==0.20.4
+langgraph-sdk==0.4.17
+streamlit==1.68.0

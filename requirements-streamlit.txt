@@ -1,3 +1,0 @@
-# Subetapa 5.1: instalar no mesmo venv LangGraph (não no .venv-crewai).
--r requirements.txt
-streamlit==1.68.0

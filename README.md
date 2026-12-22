@@ -4,10 +4,10 @@ O ShopBot é um assistente de e-commerce com interface web e CLI que consulta pr
 
 ## Interface visual (etapa 5.1)
 
-A partir do venv principal, instale e execute:
+Com Python 3.12 e o venv principal ativo, instale e execute:
 
 ```bash
-python -m pip install -r requirements-streamlit.txt -c constraints-etapa1.txt
+python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
@@ -34,7 +34,7 @@ requer conta, conexão externa nem arquivo .env.
 ```bash
 python3 -m venv venv
 source venv/bin/activate
-python -m pip install -r requirements.txt -c constraints-etapa1.txt
+python -m pip install -r requirements.txt
 python main.py --dummy
 ```
 
@@ -54,7 +54,7 @@ SQL comercial para Supabase e a configuração privada do .env.
 Use Python com `pip` e uma chave da API Google Gemini. Na raiz do projeto, instale as dependências:
 
 ```bash
-python -m pip install -r requirements.txt -c constraints-etapa1.txt
+python -m pip install -r requirements.txt
 ```
 
 Crie o arquivo `.env` — você pode copiar `.env.example` — e configure:
@@ -163,6 +163,6 @@ de padrões, arquitetura, comparação e limites em
 Matriz de requisitos: [docs/REQUISITOS_ETAPA5.md](docs/REQUISITOS_ETAPA5.md).
 Índice das evidências: [docs/EVIDENCIAS.md](docs/EVIDENCIAS.md).
 
-Avaliação real: `python -m experiments.avaliar_etapa5`.
+Avaliação real: `python -m experiments.avaliar_etapa5`. O `requirements-crewai.txt` é opcional e deve ser instalado somente no ambiente virtual separado da comparação.
 Comparação CrewAI (ambiente isolado) e API hierárquica somente leitura:
 consulte a seção 8 do relatório da etapa 5.

@@ -69,7 +69,7 @@ no CLI e nos experimentos de avaliação da etapa 5, não na interface web.
 No ambiente virtual principal do ShopBot (não no .venv-crewai):
 
 ```bash
-python -m pip install -r requirements-streamlit.txt -c constraints-etapa1.txt
+python -m pip install -r requirements.txt
 python -m pip check
 LANGSMITH_TRACING=false python -m pytest -q
 python -m streamlit run app.py

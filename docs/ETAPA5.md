@@ -198,7 +198,7 @@ Professor, sem credenciais:
 ```bash
 python3 -m venv venv
 source venv/bin/activate
-python -m pip install -r requirements.txt -c constraints-etapa1.txt
+python -m pip install -r requirements.txt
 python main.py --dummy
 python -m experiments.avaliar_etapa5 --dummy
 LANGSMITH_TRACING=false python -m pytest -q
@@ -228,7 +228,7 @@ python3 -m venv .venv-crewai
 .venv-crewai/bin/python -m pip install -r requirements-crewai.txt
 python -m experiments.comparar_frameworks --crewai-python .venv-crewai/bin/python
 ```
-5. API opcional (dependências requirements-etapa4.txt já instaladas):
+5. API opcional (dependências requirements.txt já instaladas):
    terminal 1 `langgraph dev --no-browser --no-reload`;
    terminal 2 `SHOPBOT_API_GRAPH_ID=shopbot_hierarquico_consultas python -m experiments.testar_api`.
    Para teste sem APIs, iniciar servidor com SHOPBOT_API_DUMMY=true

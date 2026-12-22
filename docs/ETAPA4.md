@@ -49,7 +49,7 @@ não reindexa na inicialização e não deleta corpus anterior.
 Na raiz do repositório, com venv ativo:
 
 ```bash
-python -m pip install -r requirements-etapa4.txt -c constraints-etapa1.txt
+python -m pip install -r requirements.txt
 LANGSMITH_TRACING=false python -m pytest -q
 ```
 
@@ -120,7 +120,7 @@ requisições simultâneas à mesma thread. Confirme status success, resposta
 consulta_concluida e rota correta; consulte http://127.0.0.1:2024/docs.
 
 O modo `dev` é servidor de desenvolvimento (não é hospedagem em produção).
-O manifesto também permite geração de Dockerfile via `langgraph dockerfile
+Para uma futura construção de imagem, restaure um `.dockerignore` que exclua segredos, ambientes virtuais e dados locais. O manifesto também permite geração de Dockerfile via `langgraph dockerfile
 /tmp/shopbot.Dockerfile` e implantação em Agent Server gerenciado. Para
 produção real: usar credenciais como variáveis seguras, autenticação e
 autorização por usuário/thread, limites de uso, infraestrutura persistente,
